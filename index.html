@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMDAVAD NI RAAT — Living Campaign Document v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Core darks */
+  --black:       #05040300;
+  --black-s:     #060504;
+  --black-2:     #0C0A07;
+  --espresso:    #1C0F06;
+  --brown-deep:  #2E1508;
+
+  /* Warm campaign palette */
+  --amber:       #E8A030;
+  --amber-light: #F5C050;
+  --amber-pale:  #FAE3A0;
+  --mango:       #F08020;
+  --mango-bright:#FFA520;
+
+  /* NEON UPGRADE */
+  --neon-pink:   #FF2E7A;
+  --neon-blue:   #00CFFF;
+  --neon-green:  #2DFF7A;
+  --traffic-red: #FF3D1A;
+  --paan-green:  #44DD88;
+  --led-purple:  #CC44FF;
+  --sign-teal:   #00DDCC;
+
+  /* Ivory/cream */
+  --ivory:       #F2EAD5;
+  --ivory-dim:   #C5BAA0;
+  --cream:       #EADdBC;
+}
+
+/* ─── RESET ─── */
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+/* ─── GRAIN LAYER ─── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.1'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;opacity:0.4;mix-blend-mode:overlay;
+}
+
+/* ─── BODY ─── */
+body{
+  background:#060504;
+  color:var(--ivory);
+  font-family:'DM Sans',sans-serif;
+  font-weight:300;
+  font-size:16px;
+  line-height:1.75;
+  overflow-x:hidden;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:#060504;}
+::-webkit-scrollbar-thumb{background:var(--amber);border-radius:2px;}
+
+/* ═══════════════════════════════════
+   NAV
+═══════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:1rem 3rem;
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(6,5,4,0.85);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(232,160,48,0.15);
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1rem;font-weight:600;letter-spacing:0.3em;
+  color:var(--amber);text-transform:uppercase;
+}
+.nav-pills{display:flex;gap:0.6rem;flex-wrap:wrap;}
+.nav-pill{
+  font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;
+  padding:0.25rem 0.7rem;border:1px solid rgba(232,160,48,0.25);
+  border-radius:2px;color:var(--ivory-dim);cursor:default;
+}
+.nav-pill.pink{border-color:rgba(255,46,122,0.35);color:var(--neon-pink);}
+.nav-pill.blue{border-color:rgba(0,207,255,0.35);color:var(--neon-blue);}
+
+/* ═══════════════════════════════════
+   HERO — ALIVE VERSION
+═══════════════════════════════════ */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;
+  position:relative;padding:8rem 2rem 5rem;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 65%, rgba(232,160,48,0.11) 0%, transparent 65%),
+    radial-gradient(ellipse 35% 30% at 80% 25%, rgba(255,46,122,0.07) 0%, transparent 55%),
+    radial-gradient(ellipse 28% 22% at 15% 75%, rgba(0,207,255,0.06) 0%, transparent 55%),
+    radial-gradient(ellipse 20% 18% at 90% 80%, rgba(44,221,136,0.05) 0%, transparent 50%),
+    linear-gradient(180deg,#060504 0%,#0C0A07 70%,#060504 100%);
+}
+
+/* Animated neon orbs */
+.orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;animation:orbFloat 8s ease-in-out infinite;}
+.orb-1{width:400px;height:250px;background:rgba(255,46,122,0.08);top:10%;left:-5%;animation-delay:0s;}
+.orb-2{width:350px;height:200px;background:rgba(0,207,255,0.07);bottom:20%;right:-3%;animation-delay:3s;}
+.orb-3{width:300px;height:180px;background:rgba(232,160,48,0.09);top:60%;left:30%;animation-delay:6s;}
+
+@keyframes orbFloat{
+  0%,100%{transform:translateY(0) scale(1);}
+  50%{transform:translateY(-30px) scale(1.05);}
+}
+
+.hero-eyebrow{
+  font-size:0.62rem;letter-spacing:0.5em;color:var(--amber);
+  text-transform:uppercase;margin-bottom:2rem;position:relative;z-index:2;
+  animation:fadeUp 1s 0.2s both;
+}
+.hero-eyebrow span{color:var(--neon-pink);margin:0 0.8rem;}
+
+.hero-gujarati-tag{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1rem,2.5vw,1.6rem);
+  font-style:italic;color:var(--amber-pale);
+  letter-spacing:0.12em;margin-bottom:1.2rem;
+  opacity:0.7;position:relative;z-index:2;
+  animation:fadeUp 1s 0.35s both;
+}
+
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(5rem,13vw,12rem);
+  font-weight:600;line-height:0.88;
+  color:var(--ivory);letter-spacing:-0.02em;
+  position:relative;z-index:2;
+  animation:fadeUp 1s 0.5s both;
+}
+.hero-title em{
+  font-style:italic;
+  background:linear-gradient(135deg,var(--amber) 30%,var(--mango-bright) 70%,var(--neon-pink) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;display:block;
+}
+
+.hero-subtitle{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.3rem,2.5vw,2.2rem);
+  font-weight:300;font-style:italic;
+  color:var(--amber-pale);letter-spacing:0.1em;
+  margin-top:1.2rem;position:relative;z-index:2;
+  animation:fadeUp 1s 0.75s both;
+}
+
+.hero-desc{
+  max-width:600px;margin:2.2rem auto 0;
+  font-size:0.92rem;color:var(--ivory-dim);
+  letter-spacing:0.03em;line-height:1.95;
+  position:relative;z-index:2;
+  animation:fadeUp 1s 1s both;
+}
+.hero-desc strong{color:var(--amber);}
+
+/* Gujarati mixed phrases strip */
+.hero-phrases{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:0.8rem;
+  margin-top:2.5rem;position:relative;z-index:2;
+  animation:fadeUp 1s 1.2s both;
+}
+.hero-phrase{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:0.9rem;
+  color:rgba(242,234,213,0.55);
+  padding:0.3rem 1rem;border:1px solid rgba(232,160,48,0.15);
+  border-radius:2px;
+}
+.hero-phrase:nth-child(3n){color:rgba(255,46,122,0.55);border-color:rgba(255,46,122,0.15);}
+.hero-phrase:nth-child(3n+2){color:rgba(0,207,255,0.5);border-color:rgba(0,207,255,0.15);}
+
+.hero-line{
+  width:1px;height:70px;
+  background:linear-gradient(to bottom,transparent,var(--amber),transparent);
+  margin:3rem auto 0;opacity:0.5;
+  animation:fadeUp 1s 1.4s both;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(28px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ═══════════════════════════════════
+   UTILITIES
+═══════════════════════════════════ */
+.divider{border:none;border-top:1px solid rgba(232,160,48,0.1);margin:0;}
+.rule{height:1px;background:linear-gradient(to right,transparent,rgba(232,160,48,0.28),transparent);margin:3rem 0;}
+.rule-neon{height:1px;background:linear-gradient(to right,transparent,rgba(255,46,122,0.4),rgba(0,207,255,0.4),transparent);margin:3rem 0;}
+
+.section{padding:7rem 4rem;max-width:1280px;margin:0 auto;position:relative;}
+.section-sm{padding:4rem 4rem;max-width:1280px;margin:0 auto;}
+.section-full{position:relative;}
+.section-inner{max-width:1280px;margin:0 auto;padding:0 4rem;}
+
+.section-number{
+  font-size:0.58rem;letter-spacing:0.4em;color:var(--amber);
+  text-transform:uppercase;display:block;margin-bottom:0.7rem;
+}
+.section-heading{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.5rem,5vw,5rem);
+  font-weight:400;line-height:0.95;
+  color:var(--ivory);margin-bottom:1rem;
+}
+.section-heading em{font-style:italic;color:var(--amber);}
+.section-heading .neon-pink{color:var(--neon-pink);}
+.section-heading .neon-blue{color:var(--neon-blue);}
+
+.section-lead{
+  font-size:0.95rem;color:var(--ivory-dim);
+  max-width:650px;margin-bottom:4rem;line-height:1.9;
+}
+.section-lead .guj{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;color:var(--amber-light);
+}
+
+/* ═══════════════════════════════════
+   CARDS
+═══════════════════════════════════ */
+.card{
+  background:linear-gradient(135deg,rgba(28,15,6,0.92),rgba(12,10,7,0.96));
+  border:1px solid rgba(232,160,48,0.14);
+  border-radius:3px;padding:2.2rem;position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(to right,transparent,var(--amber),transparent);
+  opacity:0.35;
+}
+.card.pink-border{border-color:rgba(255,46,122,0.2);}
+.card.pink-border::before{background:linear-gradient(to right,transparent,var(--neon-pink),transparent);}
+.card.blue-border{border-color:rgba(0,207,255,0.18);}
+.card.blue-border::before{background:linear-gradient(to right,transparent,var(--neon-blue),transparent);}
+.card.green-border{border-color:rgba(45,255,122,0.18);}
+.card.green-border::before{background:linear-gradient(to right,transparent,var(--paan-green),transparent);}
+
+.card-label{
+  font-size:0.58rem;letter-spacing:0.35em;color:var(--amber);
+  text-transform:uppercase;display:block;margin-bottom:0.9rem;
+}
+.card-label.pink{color:var(--neon-pink);}
+.card-label.blue{color:var(--neon-blue);}
+.card-label.green{color:var(--paan-green);}
+
+.card-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.75rem;font-weight:500;color:var(--ivory);
+  margin-bottom:0.8rem;line-height:1.15;
+}
+.card-body{font-size:0.87rem;color:var(--ivory-dim);line-height:1.88;}
+.card-body strong{color:var(--ivory);}
+
+/* GRIDS */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;}
+@media(max-width:960px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}}
+
+/* ═══════════════════════════════════
+   HIGHLIGHT / PULLQUOTE
+═══════════════════════════════════ */
+.highlight-strip{
+  background:linear-gradient(135deg,rgba(232,160,48,0.07),rgba(240,120,32,0.04));
+  border-left:2px solid var(--amber);
+  padding:1.6rem 2rem;margin:2rem 0;
+  border-radius:0 3px 3px 0;
+}
+.highlight-strip p{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-style:italic;color:var(--amber-pale);line-height:1.55;
+}
+.highlight-strip.pink{border-left-color:var(--neon-pink);}
+.highlight-strip.pink p{color:rgba(255,46,122,0.85);}
+.highlight-strip.blue{border-left-color:var(--neon-blue);}
+.highlight-strip.blue p{color:rgba(0,207,255,0.8);}
+
+.big-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.8rem,3.5vw,3.2rem);
+  font-weight:300;font-style:italic;
+  color:var(--ivory);line-height:1.3;
+  text-align:center;max-width:950px;
+  margin:0 auto;padding:5rem 2rem;position:relative;
+}
+.big-quote em{color:var(--amber);}
+.big-quote .pink{color:var(--neon-pink);}
+.big-quote .blue{color:var(--neon-blue);}
+.big-quote::before{
+  content:'\201C';font-size:9rem;color:var(--amber);opacity:0.07;
+  position:absolute;top:1.5rem;left:0.5rem;
+  font-family:'Cormorant Garamond',serif;line-height:1;
+}
+
+/* ═══════════════════════════════════
+   BG SECTION TREATMENTS
+═══════════════════════════════════ */
+.dark-section{
+  background:var(--black-2);
+  border-top:1px solid rgba(232,160,48,0.08);
+  border-bottom:1px solid rgba(232,160,48,0.08);
+}
+.amber-section{
+  background:linear-gradient(135deg,rgba(232,160,48,0.06),rgba(240,120,32,0.03));
+  border-top:1px solid rgba(232,160,48,0.12);
+  border-bottom:1px solid rgba(232,160,48,0.12);
+}
+.neon-section{
+  background:linear-gradient(135deg,rgba(255,46,122,0.04) 0%,rgba(12,10,7,1) 40%,rgba(0,207,255,0.04) 100%);
+  border-top:1px solid rgba(255,46,122,0.1);
+  border-bottom:1px solid rgba(0,207,255,0.08);
+}
+.food-section{
+  background:linear-gradient(160deg,rgba(232,160,48,0.07) 0%,rgba(12,10,7,1) 50%,rgba(255,46,122,0.04) 100%);
+  border-top:1px solid rgba(232,160,48,0.15);
+}
+
+/* ═══════════════════════════════════
+   TAGLINE SYSTEM
+═══════════════════════════════════ */
+.tagline-item{
+  display:flex;align-items:flex-start;gap:1.5rem;
+  padding:1.8rem 0;border-bottom:1px solid rgba(232,160,48,0.07);
+}
+.tagline-num{
+  font-family:'Space Mono',monospace;font-size:0.75rem;
+  color:var(--amber);opacity:0.45;min-width:2rem;padding-top:0.5rem;
+}
+.tagline-gujarati{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.65rem;font-style:italic;color:var(--amber-light);
+  line-height:1.2;margin-bottom:0.35rem;
+}
+.tagline-english{
+  font-size:0.78rem;letter-spacing:0.1em;color:var(--ivory-dim);
+  text-transform:uppercase;margin-bottom:0.2rem;
+}
+.tagline-note{font-size:0.75rem;color:rgba(242,234,213,0.35);font-style:italic;}
+
+/* ═══════════════════════════════════
+   PRODUCT CARDS — FOOD ALIVE
+═══════════════════════════════════ */
+.product-card{
+  background:linear-gradient(160deg,rgba(28,15,6,0.95),rgba(12,10,7,0.98));
+  border:1px solid rgba(232,160,48,0.15);
+  border-radius:3px;padding:2rem;position:relative;
+  transition:border-color 0.3s;
+}
+.product-card:hover{border-color:rgba(232,160,48,0.35);}
+.product-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(to right,transparent,rgba(240,128,32,0.3),transparent);
+}
+.product-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.55rem;font-style:italic;color:var(--amber-light);
+  margin-bottom:0.25rem;line-height:1.2;
+}
+.product-gujarati{
+  font-size:0.6rem;letter-spacing:0.28em;color:var(--amber);
+  text-transform:uppercase;margin-bottom:0.8rem;
+}
+.product-desc{font-size:0.83rem;color:var(--ivory-dim);line-height:1.82;}
+.product-sensation{
+  margin-top:0.8rem;font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:1rem;color:rgba(242,234,213,0.45);
+}
+.product-price{
+  margin-top:1rem;font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;color:var(--amber);letter-spacing:0.05em;
+}
+
+/* ═══════════════════════════════════
+   NIGHT ROUTES — NEW SECTION
+═══════════════════════════════════ */
+.route-card{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,rgba(28,15,6,0.9),rgba(6,5,4,0.98));
+  border:1px solid rgba(232,160,48,0.12);
+  border-radius:3px;padding:2.5rem 2rem;
+}
+.route-number{
+  font-family:'Space Mono',monospace;
+  font-size:4rem;font-weight:700;
+  position:absolute;top:1rem;right:1.5rem;
+  opacity:0.05;color:var(--ivory);line-height:1;
+}
+.route-pin{
+  font-size:0.58rem;letter-spacing:0.35em;text-transform:uppercase;
+  margin-bottom:0.7rem;display:inline-block;
+  padding:0.25rem 0.7rem;border-radius:2px;
+}
+.route-pin.amber{background:rgba(232,160,48,0.12);color:var(--amber);}
+.route-pin.pink{background:rgba(255,46,122,0.12);color:var(--neon-pink);}
+.route-pin.blue{background:rgba(0,207,255,0.1);color:var(--neon-blue);}
+.route-pin.green{background:rgba(44,221,136,0.1);color:var(--paan-green);}
+.route-pin.purple{background:rgba(204,68,255,0.1);color:var(--led-purple);}
+
+.route-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:400;color:var(--ivory);
+  margin-bottom:0.4rem;line-height:1.1;
+}
+.route-guj{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:1.1rem;color:var(--amber);
+  margin-bottom:1rem;opacity:0.75;
+}
+.route-body{font-size:0.85rem;color:var(--ivory-dim);line-height:1.88;}
+.route-body strong{color:var(--ivory);}
+.route-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1.2rem;}
+.route-tag{
+  font-size:0.62rem;letter-spacing:0.12em;padding:0.2rem 0.6rem;
+  border-radius:2px;border:1px solid;
+}
+
+/* ═══════════════════════════════════
+   SOUNDS SECTION
+═══════════════════════════════════ */
+.sound-row{
+  display:flex;align-items:center;gap:1.5rem;
+  padding:1.4rem 0;border-bottom:1px solid rgba(232,160,48,0.07);
+}
+.sound-wave{
+  display:flex;align-items:flex-end;gap:2px;min-width:50px;height:30px;
+  flex-shrink:0;
+}
+.sound-wave span{
+  display:block;width:3px;border-radius:2px;
+  animation:waveAnim 1.4s ease-in-out infinite;
+}
+@keyframes waveAnim{
+  0%,100%{transform:scaleY(0.25);}
+  50%{transform:scaleY(1);}
+}
+.sound-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-style:italic;color:var(--ivory);
+  margin-bottom:0.15rem;line-height:1.2;
+}
+.sound-guj{
+  font-size:0.8rem;color:var(--amber);
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  margin-bottom:0.3rem;
+}
+.sound-desc{font-size:0.82rem;color:var(--ivory-dim);line-height:1.75;}
+
+/* ═══════════════════════════════════
+   INSTAGRAM CONTENT
+═══════════════════════════════════ */
+.idea-item{padding:1.5rem 0;border-bottom:1px solid rgba(232,160,48,0.07);}
+.idea-tag{
+  font-size:0.58rem;letter-spacing:0.3em;text-transform:uppercase;
+  display:inline-block;margin-bottom:0.4rem;
+  padding:0.2rem 0.6rem;border-radius:2px;
+}
+.idea-tag.amber{background:rgba(232,160,48,0.1);color:var(--amber);}
+.idea-tag.pink{background:rgba(255,46,122,0.1);color:var(--neon-pink);}
+.idea-tag.blue{background:rgba(0,207,255,0.1);color:var(--neon-blue);}
+.idea-tag.green{background:rgba(44,221,136,0.1);color:var(--paan-green);}
+.idea-tag.purple{background:rgba(204,68,255,0.1);color:var(--led-purple);}
+
+.idea-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-style:italic;color:var(--amber-light);
+  margin-bottom:0.2rem;
+}
+.idea-guj{
+  font-size:0.85rem;color:var(--amber);opacity:0.7;
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  margin-bottom:0.35rem;
+}
+.idea-desc{font-size:0.83rem;color:var(--ivory-dim);line-height:1.78;}
+
+/* PROMPT CARDS */
+.prompt-card{
+  background:rgba(12,10,7,0.9);
+  border:1px solid rgba(232,160,48,0.1);
+  border-radius:3px;padding:1.7rem;margin-bottom:1rem;
+}
+.prompt-num{
+  font-size:0.58rem;letter-spacing:0.3em;color:var(--neon-pink);
+  text-transform:uppercase;margin-bottom:0.7rem;
+}
+.prompt-text{font-size:0.83rem;color:var(--ivory);line-height:1.9;font-style:italic;}
+
+/* PALETTE SWATCHES */
+.swatch-grid{display:flex;flex-wrap:wrap;gap:0.6rem;margin:2rem 0;}
+.swatch{
+  width:70px;height:70px;border-radius:3px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0.4rem;overflow:hidden;position:relative;
+}
+.swatch-label{font-size:0.52rem;letter-spacing:0.08em;color:rgba(255,255,255,0.65);text-transform:uppercase;line-height:1.3;}
+
+/* NUM LIST */
+.num-list{list-style:none;}
+.num-list li{display:flex;gap:1.2rem;padding:1rem 0;border-bottom:1px solid rgba(232,160,48,0.06);align-items:flex-start;}
+.num-list li .n{
+  font-family:'Space Mono',monospace;font-size:0.75rem;
+  color:var(--amber);opacity:0.5;min-width:1.5rem;padding-top:0.1rem;
+}
+.num-list li .txt{font-size:0.87rem;color:var(--ivory-dim);line-height:1.78;}
+.num-list li .txt strong{color:var(--ivory);font-weight:500;display:block;margin-bottom:0.2rem;}
+.num-list li .txt .guj{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  color:var(--amber);display:block;margin-top:0.2rem;font-size:0.9rem;
+}
+
+/* STAT BLOCKS */
+.stat-block{text-align:center;padding:2rem;border:1px solid rgba(232,160,48,0.1);border-radius:3px;}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;font-size:3.2rem;
+  font-weight:300;color:var(--amber);line-height:1;display:block;margin-bottom:0.4rem;
+}
+.stat-label{font-size:0.65rem;letter-spacing:0.25em;color:var(--ivory-dim);text-transform:uppercase;}
+
+/* FOOD SENSATION STRIP */
+.sensation-strip{
+  display:flex;flex-wrap:wrap;gap:0.5rem;margin:1.5rem 0;
+}
+.sensation{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1rem;padding:0.3rem 0.9rem;
+  border-radius:2px;border:1px solid;
+}
+
+/* FONT PREVIEW */
+.font-preview{
+  padding:2rem;border:1px solid rgba(232,160,48,0.12);
+  border-radius:3px;margin-bottom:1rem;
+}
+
+/* ANIMATED MUSIC BAR */
+.music-bar{display:flex;align-items:flex-end;gap:3px;height:44px;margin-bottom:1.5rem;}
+.music-bar span{display:block;width:4px;border-radius:2px;animation:musicPulse 1.2s ease infinite;opacity:0.8;}
+@keyframes musicPulse{0%,100%{transform:scaleY(0.2);}50%{transform:scaleY(1);}}
+.music-bar span:nth-child(2){animation-delay:0.1s;}
+.music-bar span:nth-child(3){animation-delay:0.22s;}
+.music-bar span:nth-child(4){animation-delay:0.34s;}
+.music-bar span:nth-child(5){animation-delay:0.46s;}
+.music-bar span:nth-child(6){animation-delay:0.58s;}
+.music-bar span:nth-child(7){animation-delay:0.70s;}
+.music-bar span:nth-child(8){animation-delay:0.82s;}
+.music-bar span:nth-child(9){animation-delay:0.94s;}
+.music-bar span:nth-child(10){animation-delay:1.06s;}
+
+/* FOOTER */
+footer{
+  padding:4rem;text-align:center;
+  border-top:1px solid rgba(232,160,48,0.12);
+}
+footer .footer-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.8rem;font-weight:300;font-style:italic;
+  color:var(--amber);letter-spacing:0.06em;
+  margin-bottom:0.5rem;display:block;
+}
+footer .footer-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1rem;font-style:italic;color:rgba(242,234,213,0.4);
+  margin-bottom:2rem;
+}
+
+/* TWO-COL */
+.two-col{display:grid;grid-template-columns:1fr 1.6fr;gap:5rem;align-items:start;}
+.sidebar-sticky{position:sticky;top:6rem;}
+@media(max-width:960px){.two-col{grid-template-columns:1fr;gap:2rem;}.sidebar-sticky{position:static;}}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:0.8rem 1.2rem;}
+  .nav-pills{display:none;}
+  .section{padding:4rem 1.5rem;}
+  .section-inner{padding:0 1.5rem;}
+  .hero-title{font-size:clamp(3.5rem,18vw,6rem);}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="nav-logo">Amdavad Ni Raat</div>
+  <div class="nav-pills">
+    <div class="nav-pill">Campaign 2025</div>
+    <div class="nav-pill pink">Live &amp; Alive</div>
+    <div class="nav-pill blue">Ahmedabad After Sunset</div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div style="position:relative;z-index:2;width:100%;max-width:1100px;margin:0 auto;">
+    <div class="hero-eyebrow">Summer 2025 <span>✦</span> Ahmedabad, Gujarat <span>✦</span> A Living Campaign</div>
+    <div class="hero-gujarati-tag">kem cho, Amdavad? — raat aayi gayi chhe.</div>
+
+    <h1 class="hero-title">
+      Amdavad<em>Ni Raat</em>
+    </h1>
+
+    <p class="hero-subtitle">અમદાવાદ ની રાત — the city doesn't sleep, it glows.</p>
+
+    <p class="hero-desc">
+      <strong>Amdavad suve nathi.</strong> Ahmedabad never sleeps — it just changes its costume after 9 PM. The heat that brutalised all day becomes a soft amber haze. The roads that roared now shimmer. The city exhales. And somewhere between Manek Chowk's sizzling street food and a cold mango brew at 1 AM, this is what Ahmedabad has always truly been — <strong>alive, vibrant, and impossibly beautiful at night.</strong>
+    </p>
+
+    <div class="hero-phrases">
+      <span class="hero-phrase">Garam shahar. Thandi raat.</span>
+      <span class="hero-phrase">Amdavad suve nathi.</span>
+      <span class="hero-phrase">Raat jivi levani hoy toh aa rite.</span>
+      <span class="hero-phrase">Majama!</span>
+      <span class="hero-phrase">Keri no season chalu thai gayo.</span>
+      <span class="hero-phrase">Aaje riverfront jaiye?</span>
+      <span class="hero-phrase">Aa toh asli Amdavadi summer chhe.</span>
+    </div>
+
+    <div class="hero-line"></div>
+  </div>
+</section>
+
+<!-- ═══ COLOUR PALETTE — UPGRADED ═══ -->
+<hr class="divider">
+<div class="dark-section">
+<section class="section-sm">
+  <span class="section-number">Campaign Colour System — Upgraded</span>
+  <h3 style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--ivory);margin-bottom:0.4rem;">Not Just Amber Anymore</h3>
+  <p style="font-size:0.85rem;color:var(--ivory-dim);margin-bottom:0.5rem;">The full spectrum of an Ahmedabad night — from pol-street amber to CG Road neon, from riverfront blue to Manek Chowk sizzle-red.</p>
+  <div class="swatch-grid">
+    <div class="swatch" style="background:#E8A030;"><span class="swatch-label">Warm Amber</span></div>
+    <div class="swatch" style="background:#F5C050;"><span class="swatch-label">Mango Yellow</span></div>
+    <div class="swatch" style="background:#FFA520;"><span class="swatch-label">Bright Mango</span></div>
+    <div class="swatch" style="background:#F08020;"><span class="swatch-label">Neon Mango</span></div>
+    <div class="swatch" style="background:#FF2E7A;"><span class="swatch-label">Neon Pink</span></div>
+    <div class="swatch" style="background:#FF3D1A;"><span class="swatch-label">Traffic Red</span></div>
+    <div class="swatch" style="background:#00CFFF;"><span class="swatch-label">Neon Blue</span></div>
+    <div class="swatch" style="background:#2DFF7A;"><span class="swatch-label">Paan Green</span></div>
+    <div class="swatch" style="background:#00DDCC;"><span class="swatch-label">Sign Teal</span></div>
+    <div class="swatch" style="background:#CC44FF;"><span class="swatch-label">LED Purple</span></div>
+    <div class="swatch" style="background:#1C0F06;"><span class="swatch-label">Espresso</span></div>
+    <div class="swatch" style="background:#060504;"><span class="swatch-label">Midnight</span></div>
+    <div class="swatch" style="background:#F2EAD5;"><span class="swatch-label">Ivory Cream</span></div>
+  </div>
+  <p style="font-size:0.78rem;color:var(--ivory-dim);font-style:italic;font-family:'Cormorant Garamond',serif;">
+    "Neon pink for Manek Chowk signboards. Electric blue for riverfront moonlight. Paan green for the city's pulse. Traffic red for the chaos that's also beautiful. Together: the full emotional spectrum of Amdavad ni raat."
+  </p>
+</section>
+</div>
+
+<!-- ═══ S01 — CAMPAIGN STRATEGY ═══ -->
+<hr class="divider">
+<section class="section">
+  <span class="section-number">01 — Campaign Strategy</span>
+  <h2 class="section-heading">The City Is<em> the Campaign</em></h2>
+  <p class="section-lead">
+    <span class="guj">"Ahiya badhu thodu vadhu jeevtu lage chhe."</span> — Here, everything feels a little more alive. That is the campaign's single emotional truth. Not a café campaign. A city portrait.
+  </p>
+
+  <div class="grid-2" style="margin-bottom:1.5rem;">
+    <div class="card">
+      <span class="card-label">Campaign Vision</span>
+      <p class="card-title">Ahmedabad Has Been This Alive All Along</p>
+      <p class="card-body">We didn't invent the magic. We just pointed a camera at it after 9 PM. Manek Chowk, already the most cinematic food theatre in India. The riverfront, already glowing without any art direction. The old pol streets, already atmospheric beyond any production design's budget. This campaign reveals what was always there — the extraordinary ordinary of an Ahmedabad summer night. Our café is not the event. The city is. The café is where you process it.</p>
+    </div>
+    <div class="card pink-border">
+      <span class="card-label pink">Emotional Positioning</span>
+      <p class="card-title">Luxury + Chaos = Ahmedabad</p>
+      <p class="card-body">The campaign holds two truths at once — the premium café experience AND the democratic chaos of Ahmedabad's streets. These are not opposites. In this city, a rickshaw driver and a tech CEO both stop for the same roadside kulfi. Luxury here is not about exclusion. It is about <strong>curation</strong> — taking the city's most alive moments and serving them in a glass, beautifully. The café is the edit of the city's best energy.</p>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card blue-border">
+      <span class="card-label blue">Target Audience</span>
+      <p class="card-title" style="font-size:1.25rem;">The Real Amdavadi Gen Z</p>
+      <p class="card-body">They grew up in the pol AND discovered Instagram. They eat undhiyu at home AND cortado at cafés. They text in Gujarati, post in English, and dream in both. They are <strong>culturally bilingual</strong> without the crisis about it. They do not need to choose between old Ahmedabad and new Ahmedabad — they ARE the bridge. This campaign is made by them and for them.</p>
+    </div>
+    <div class="card">
+      <span class="card-label">Campaign Story — Three Acts</span>
+      <p class="card-title" style="font-size:1.25rem;">Heat → Turn → Night</p>
+      <p class="card-body"><strong>Act I — The Heat:</strong> Ahmedabad's summer is merciless. It forgives nothing. It is also spectacular. 42°C, dust, the smell of asphalt melting, everyone counting the minutes to dusk.<br><br><strong>Act II — The Turn:</strong> 6:30 PM. The light changes. Something exhales. The city shakes itself loose.<br><br><strong>Act III — The Night:</strong> The streets fill again. Manek Chowk erupts. The café glows. This is what we were all waiting for.</p>
+    </div>
+    <div class="card green-border">
+      <span class="card-label green">Customer Emotions</span>
+      <p class="card-title" style="font-size:1.25rem;">What They Feel Here</p>
+      <p class="card-body">The relief of cold on hot skin. The pleasure of a table that belongs to them. The nostalgia of tasting something that smells like childhood (mango) in a form that feels entirely adult (cold brew). Pride in their city. The specific joy of being <strong>exactly where you should be</strong> at exactly this hour. That is the feeling this campaign sells.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BIG QUOTE BREAK 1 ═══ -->
+<div class="amber-section">
+  <p class="big-quote">
+    <span class="pink">"Raat ni hawa ma</span> alag ja vaat chhe" —<br>
+    The night air of Ahmedabad carries <em>a different conversation</em>.<br>
+    We built a café inside that conversation.
+  </p>
+</div>
+
+<!-- ═══ S02 — BRAND POSITIONING ═══ -->
+<hr class="divider">
+<section class="section">
+  <span class="section-number">02 — Brand Positioning</span>
+  <h2 class="section-heading">Where the <em>Street</em> Meets the <span class="neon-pink">Glass</span></h2>
+  <p class="section-lead">We are neither a street stall nor an Instagram-bait café. We are the honest luxury of an Ahmedabad night — messy, vibrant, and utterly premium in its own terms.</p>
+
+  <div class="highlight-strip pink">
+    <p>"Manek Chowk is loud. CG Road glows pink. The riverfront breathes. And we are the place where Amdavad comes to remember all of it — cold drink in hand, city visible through the window."</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <span class="card-label">Brand Character</span>
+      <p class="card-body" style="line-height:2.1;font-size:0.9rem;">
+        <strong style="color:var(--amber-light);display:block;font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-style:italic;margin-bottom:0.8rem;">Loud inside. Quiet outside. Like Ahmedabad itself.</strong>
+        The brand personality is all the contradictions of this city reconciled over a cold drink: traditional and ultramodern, chaotic and curated, democratic and premium. We never look down at street culture — we celebrate it from an excellent table. We are the best seat at the best show the city puts on every night.
+      </p>
+    </div>
+    <div class="card">
+      <span class="card-label">Brand vs Competition</span>
+      <p class="card-body" style="line-height:2.1;font-size:0.9rem;">
+        <strong style="color:var(--ivory);">Other cafés show you their interior.</strong> We show you Ahmedabad through our window.<br><br>
+        <strong style="color:var(--ivory);">Other cafés sell you coffee.</strong> We sell you the feeling of this city at its most alive.<br><br>
+        <strong style="color:var(--ivory);">Other cafés curate a mood.</strong> We curate a summer.<br><br>
+        <strong style="color:var(--amber);">Amdavad Ni Raat — tame khali café ma nathi, tame Ahmedabad ma cho.</strong><br>
+        <span style="font-size:0.78rem;color:var(--ivory-dim);">(You are not just in a café. You are in Ahmedabad.)</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ S03 — TAGLINES ═══ -->
+<hr class="divider">
+<div class="dark-section">
+<section class="section">
+  <span class="section-number">03 — Campaign Taglines</span>
+  <h2 class="section-heading">20 Lines That<em> Sound Like the City</em></h2>
+  <p class="section-lead">Gujarati-English. Emotional. Cinematic. Each line is a moment from an Ahmedabad summer night compressed into one breath.</p>
+
+  <div class="grid-2">
+    <div>
+      <div class="tagline-item">
+        <span class="tagline-num">01</span>
+        <div>
+          <div class="tagline-gujarati">Amdavad suve nathi — ane aapde pan nahi.</div>
+          <div class="tagline-english">Ahmedabad doesn't sleep — and neither should we.</div>
+          <div class="tagline-note">Campaign anthem line. Hero tagline. Every piece of communication begins here.</div>
+        </div>
+      </div>
+      <div class="tagline-item">
+        <span class="tagline-num">02</span>
+        <div>
+          <div class="tagline-gujarati">Garam shahar. Thandi raat. Majama.</div>
+          <div class="tagline-english">Hot city. Cold night. Perfect.</div>
+          <div class="tagline-note">Three words. The entire campaign compressed. Billboard, cup, tote bag hero copy.</div>
+        </div>
+      </div>
+      <div class="tagline-item">
+        <span class="tagline-num">03</span>
+        <div>
+          <div class="tagline-gujarati">Raat jivi levani hoy toh aa rite — aa jagye.</div>
+          <div class="tagline-english">This is how you live the night — in this place.</div>
+          <div class="tagline-note">For Instagram bios, Reel end cards, menu covers.</div>
+        </div>
+      </div>
+      <div class="tagline-item">
+        <span class="tagline-num">04</span>
+        <div>
+          <div class="tagline-gujarati">Keri no season. Raat ni hawa. Tu ane hu.</div>
+          <div class="tagline-english">Mango season. Night breeze. You and me.</div>
+          <div class="tagline-note">Intimate, romantic, shareable. Made for couple content and summer nostalgia posts.</div>
+        </div>
+      </div>
+      <div class="tagline-item">
+        <span class="tagline-num">05</span>
+        <div>
+          <div class="tagline-gujarati">Manek Chowk thi aa baaju. Same energy. Better glass.</div>
+          <div class="tagline-english">Manek Chowk energy, elevated.</div>
+          <div class="tagline-note">Connects to the city's most loved midnight spot. Playful, self-aware, proud.</div>
+        </div>
+      </div>
+      <div class="tagline-item">
+        <span class="tagline-num">06</span>
+        <div>
+          <div class="tagline-gujarati">Ahiya badhu thodu vadhu jeevtu lage chhe.</div>
+          <div class="tagline-english">Here, everything feels a little more alive.</div>
+          <div class="tagline-note">The campaign's emotional core, verbatim. Used in the opening frame of all films.</div>
+        </div>
+      </div>
+      <div class="tagline-item">
+        <span class="tagline-num">07</span>
+        <div>
+          <div class="tagline-gujarati">Kem cho, Amdavad? Tu toh saras che.</div>
+          <div class="tagline-english">How are you, Ahmedabad? You're looking well.</div>
+          <div class="tagline-note">The campaign speaks to the city directly. Personal, affectionate, unique brand voice.</div>
+        </div>
+      </div>
+      <div class="tagline-item">
+        <span class="tagline-num">08</span>
+        <div>
+          <div class="tagline-gujarati">42° din ma. 0° glass ma. Aa j toh life chhe.</div>
+          <div class="tagline-english">42° in the day. 0° in the glass. This is exactly life.</div>
+          <div class="tagline-note">Temperature contrast as emotional contrast. High recall, mathematical precision, very Gujarati humour.</div>
+        </div>
+      </div>
+      <div class="tagline-item">
+        <span class="tagline-num">09</span>
+        <div>
+          <div class="tagline-gujarati">Scooter park karo. Table lavo. Hawa ma raho.</div>
+          <div class="tagline-english">Park your scooter. Find a table. Stay in the breeze.</div>
+          <div class="tagline-note">Real Ahmedabad ritual as campaign copy. Deeply culturally specific.</div>
+        </div>
+      </div>
+      <div class="tagline-item">
+        <span class="tagline-num">10</span>
+        <div>
+          <div class="tagline-gujarati">Aa toh asli Amdavadi summer chhe.</div>
+          <div class="tagline-english">This is what real Ahmedabad summer tastes like.</div>
+          <div class="tagline-note">Pride-of-place tagline. Works on menu headers, packaging, outdoor.</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="tagline-item">
+        <span class="tagline-num">11</span>
+        <div>
+          <div class="tagline-gujarati">Raat ni hawa ma alag ja vaat chhe.</div>
+          <div class="tagline-english">The night air carries a different conversation.</div>
+          <div class="tagline-note">Poetic, atmospheric. For full-page editorial ads and campaign film voice-over.</div>
+        </div>
+      </div>
+      <div class="tagline-item">
+        <span class="tagline-num">12</span>
+        <div>
+          <div class="tagline-gujarati">Aaje riverfront jaiye? Café first.</div>
+          <div class="tagline-english">Riverfront tonight? Café first.</div>
+          <div class="tagline-note">Embedded in Ahmedabad's evening ritual. Used for evening/early-night drive content.</div>
+        </div>
+      </div>
+      <div class="tagline-item">
+        <span class="tagline-num">13</span>
+        <div>
+          <div class="tagline-gujarati">Pol ma photo. Café ma kafi. Aa j Amdavad.</div>
+          <div class="tagline-english">Photo in the pol. Coffee in the café. This is Ahmedabad.</div>
+          <div class="tagline-note">Gen Z Ahmedabad content loop described as brand essence. Viral Instagram format.</div>
+        </div>
+      </div>
+      <div class="tagline-item">
+        <span class="tagline-num">14</span>
+        <div>
+          <div class="tagline-gujarati">Butter sizzle thay chhe. City glow thay chhe. Tu aav.</div>
+          <div class="tagline-english">The butter's sizzling. The city's glowing. Come over.</div>
+          <div class="tagline-note">Sensory invitation. Works as a story format with ambient video of the kitchen.</div>
+        </div>
+      </div>
+      <div class="tagline-item">
+        <span class="tagline-num">15</span>
+        <div>
+          <div class="tagline-gujarati">Rain aavyo. Road chamkyo. Glass cold chhe. Perfect.</div>
+          <div class="tagline-english">Rain came. Road shines. Glass is cold. Perfect.</div>
+          <div class="tagline-note">Monsoon-specific tagline for the seasonal content pivot. Extremely visual.</div>
+        </div>
+      </div>
+      <div class="tagline-item">
+        <span class="tagline-num">16</span>
+        <div>
+          <div class="tagline-gujarati">SG Highway thi straight — aavjo.</div>
+          <div class="tagline-english">Straight from SG Highway — come find us.</div>
+          <div class="tagline-note">Location-specific, for Sindhu Bhavan and SG Highway drive audience. FOMO format.</div>
+        </div>
+      </div>
+      <div class="tagline-item">
+        <span class="tagline-num">17</span>
+        <div>
+          <div class="tagline-gujarati">Raat no rang chhe — neon, amber, ane tu.</div>
+          <div class="tagline-english">The color of the night — neon, amber, and you.</div>
+          <div class="tagline-note">Colour-palette tagline. Works as a visual descriptor for the campaign's entire neon-amber aesthetic.</div>
+        </div>
+      </div>
+      <div class="tagline-item">
+        <span class="tagline-num">18</span>
+        <div>
+          <div class="tagline-gujarati">Mango drip kare. Chai steam uthche. City bole chhe.</div>
+          <div class="tagline-english">Mango drips. Chai steams. The city speaks.</div>
+          <div class="tagline-note">Pure sensory poetry. Campaign film end card. The most emotionally resonant line.</div>
+        </div>
+      </div>
+      <div class="tagline-item">
+        <span class="tagline-num">19</span>
+        <div>
+          <div class="tagline-gujarati">Sunday music. Monday kafi. Roj Amdavad.</div>
+          <div class="tagline-english">Sunday music. Monday coffee. Every day, Ahmedabad.</div>
+          <div class="tagline-note">Integrates riverfront Sunday music culture into the weekly brand ritual narrative.</div>
+        </div>
+      </div>
+      <div class="tagline-item">
+        <span class="tagline-num">20</span>
+        <div>
+          <div class="tagline-gujarati">Amdavad Ni Raat. Ame yahan chhe. Majama.</div>
+          <div class="tagline-english">Ahmedabad's Night. We are here. Bliss.</div>
+          <div class="tagline-note">Campaign close. End card for every film. Three lines. Three words each. Absolute.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ═══ S04 — INSTAGRAM ═══ -->
+<hr class="divider">
+<section class="section">
+  <span class="section-number">04 — Instagram Content System</span>
+  <h2 class="section-heading">The Feed Is<em> Alive</em></h2>
+  <p class="section-lead">Every post is a frame from the city's best night. The feed vibrates — neon, amber, mango, steam, rain, music, laughter. <span class="guj">"Scroll karta karta Ahmedabad feel thay."</span></p>
+
+  <div class="two-col">
+    <div class="sidebar-sticky">
+      <div class="card">
+        <span class="card-label">Feed Grid Philosophy</span>
+        <p class="card-body" style="line-height:2.0;">The grid alternates: dark cinematic frame → vibrant food close-up → city night photography → typography card. Never two dark frames in a row. Never two food shots in a row. The grid pulses like the city — quiet then loud then quiet. The visitor's thumb slows down because the next image is always unexpected.<br><br><strong style="color:var(--amber);">Color coding:</strong> Amber for café moments. Pink for food energy. Blue for city/riverfront. Green for mango/food. The neons are never random — they're mapped to emotion.</p>
+      </div>
+      <div class="card" style="margin-top:1rem;" >
+        <span class="card-label">Gujarati Caption Formula</span>
+        <p class="card-body" style="line-height:2.0;">Line 1: Gujarati phrase (emotional hook)<br>Line 2: English expansion (story/scene)<br>Line 3: Campaign tagline<br>Line 4: Location tag<br>Line 5: Hashtags in Gujarati + English<br><br>Example:<br><em style="color:var(--amber-light);">"Raat jivi levani hoy toh aa rite."</em><br>The city changes after 9. Come find out how.<br><em style="color:var(--ivory-dim);">— Amdavad Ni Raat</em><br>📍 Ahmedabad<br>#AmdavadNiRaat #અમદાવાદ</p>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--amber-light);margin-bottom:1.5rem;font-style:italic;">10 Post Ideas — The Alive Version</h3>
+
+      <div class="idea-item">
+        <span class="idea-tag amber">Feed Post 01</span>
+        <div class="idea-title">The Drip Shot — Mango Overflow</div>
+        <div class="idea-guj">"Keri tapping off the edge. Aa j summer chhe."</div>
+        <div class="idea-desc">Extreme close-up of a Keri Crown glass — mango pulp overflowing down the side of a cold glass, catching warm amber café light, a drip of mango syrup still in motion. Vibrant orange against deep espresso background. No copy needed on the image. Caption: <em>"Keri tapping off the edge. Aa j summer chhe." — #AmdavadNiRaat"</em> This post WILL be saved and shared. The drip is irresistible.</div>
+      </div>
+
+      <div class="idea-item">
+        <span class="idea-tag pink">Feed Post 02</span>
+        <div class="idea-title">Manek Chowk Meets the Café</div>
+        <div class="idea-guj">"Aakha Manek Chowk ni energy — ek glass ma."</div>
+        <div class="idea-desc">Split-frame editorial: left side — the chaos and neon and steam of Manek Chowk at midnight. Right side — the same energy, distilled into a perfectly made glass at the café table. The urban comparison that tells the brand story without a single extra word. Neon pink and amber dominant. Caption: <em>"Manek Chowk thi straight aavya — aakhi energy saathe."</em></div>
+      </div>
+
+      <div class="idea-item">
+        <span class="idea-tag blue">Feed Post 03</span>
+        <div class="idea-title">Riverfront at Blue Hour</div>
+        <div class="idea-guj">"Aaje riverfront jaiye? Biji minute."</div>
+        <div class="idea-desc">The Sabarmati Riverfront at blue hour — that 7-minute window when the sky is deep indigo and the lights are just beginning to win. A person sits at the promenade edge with a campaign-branded cold coffee cup visible. The city reflection in the water. Electric blue tones, no filter needed. This is Ahmedabad as a love language. Caption integrates the Sunday riverfront ritual.</div>
+      </div>
+
+      <div class="idea-item">
+        <span class="idea-tag amber">Feed Post 04</span>
+        <div class="idea-title">The Sizzling Table — Food Theatre</div>
+        <div class="idea-guj">"Butter smoke ma biji duniya chhe."</div>
+        <div class="idea-desc">A food table in the café with multiple hands reaching in — a sizzling sandwich steaming, a cold mango drink being lifted, a dripping dessert being shared, someone's cold chaas leaving a ring on the marble. Crowded, joyful, chaotic, cinematic. Shot from slightly above. The abundance is the point. Not one dish — a feast moment. Caption: <em>"Butter smoke ma biji duniya chhe. Table for 4. Bring everyone."</em></div>
+      </div>
+
+      <div class="idea-item">
+        <span class="idea-tag green">Feed Post 05</span>
+        <div class="idea-title">The Kulfi Melt — Real Time</div>
+        <div class="idea-guj">"Jaldi aav. Kulfi pighal rahi chhe."</div>
+        <div class="idea-desc">A signature saffron-mango kulfi on a dark plate in the café, a single drip of melting kulfi catching the amber pendant light like liquid gold. The background: the café interior blurred, neon-warm. Timer-content energy — "it's melting as we speak." Caption creates urgency through sensory panic: <em>"Jaldi aav. Kulfi pighal rahi chhe."</em> High save rate, high share rate.</div>
+      </div>
+
+      <div class="idea-item">
+        <span class="idea-tag pink">Feed Post 06</span>
+        <div class="idea-title">Auto-Rickshaw Reflection</div>
+        <div class="idea-guj">"Amdavad ni raat — auto na kach ma dikhe chhe."</div>
+        <div class="idea-desc">The campaign neon sign reflected and distorted in the curved side mirror of a yellow auto-rickshaw parked outside the café at night. The café glow visible in the background. Abstract, beautiful, deeply Amdavadi. No other city has this specific auto-yellow + neon combination. Caption: <em>"The city mirrors itself back. Amber and neon."</em> This image is the campaign's most unique visual — impossible to replicate for another city.</div>
+      </div>
+
+      <div class="idea-item">
+        <span class="idea-tag blue">Feed Post 07</span>
+        <div class="idea-title">CG Road Rain Reflection</div>
+        <div class="idea-guj">"Varsad padyo. CG Road chamkyo. Life beautiful chhe."</div>
+        <div class="idea-desc">CG Road after the first monsoon rain — the wet road surface becomes a mirror of pink, amber, and blue neon from the surrounding shops and signboards. Low-angle shot from ground level. The campaign café sign visible distorted in the reflection. One scooter parked, its chrome catching the neon. Pure cinema. No caption needed beyond: <em>"Varsad padyo."</em> (It rained.)</div>
+      </div>
+
+      <div class="idea-item">
+        <span class="idea-tag amber">Feed Post 08</span>
+        <div class="idea-title">The Chai Stall Next Door</div>
+        <div class="idea-guj">"Aa baaju wala bhai ni chai. Aapani kafi. Dono perfect."</div>
+        <div class="idea-desc">A warm, editorial photograph of the late-night chai stall just outside the café — its kerosene flame glow and steam, visible through the café's glass window. The café interior reflected behind it. The coexistence of both worlds. Copy: <em>"Aa baaju wala bhai ni chai. Aapani kafi. Dono perfect."</em> Brand humility and cultural pride in one frame. The city doesn't compete — it coexists beautifully.</div>
+      </div>
+
+      <div class="idea-item">
+        <span class="idea-tag green">Feed Post 09</span>
+        <div class="idea-title">Four Faces, One Table</div>
+        <div class="idea-guj">"Ek table. Char yaar. Aakhi raat."</div>
+        <div class="idea-desc">Candid portrait of four real young Ahmedabad people at a café table — mid-laugh, mid-conversation, glasses half-empty, a plate of dessert being divided, phone face-down (the ultimate luxury signal). Shot in warm amber light, no studio setup. Real. Alive. Documentary. Caption: <em>"Ek table. Char yaar. Aakhi raat. — Amdavad ni raat."</em></div>
+      </div>
+
+      <div class="idea-item">
+        <span class="idea-tag pink">Feed Post 10</span>
+        <div class="idea-title">The Neon Menu — Typography Post</div>
+        <div class="idea-guj">"Menu chhe, ya kavita chhe?"</div>
+        <div class="idea-desc">Full-frame typography post — the campaign menu items listed in Cormorant Garamond italic on a near-black background, each item's name with its Gujarati descriptor below it, in amber text. Occasional neon pink and blue highlights on specific words. Pure editorial design. Caption: <em>"Menu chhe, ya kavita chhe?" — (Is it a menu, or is it poetry?) — Both.</em></div>
+      </div>
+
+      <div class="rule-neon"></div>
+
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--amber-light);margin-bottom:1.5rem;font-style:italic;">10 Story Ideas — City-Alive Format</h3>
+
+      <ul class="num-list">
+        <li><span class="n">S1</span><div class="txt"><strong>Live Temperature Post</strong><span class="guj">"Bahar 42°. Aapni paase 2°. Aavjo."</span>Daily story: real-time Ahmedabad temperature displayed in campaign typography with the temperature of the signature cold drink below it. Posted every day at 2 PM (peak heat). Simple, consistent, deeply effective.</div></li>
+        <li><span class="n">S2</span><div class="txt"><strong>The 10-Second Sizzle</strong><span class="guj">"Aa avaz sambhlo — aa j Amdavad ni raat chhe."</span>No visuals — just 10 seconds of audio: a pan sizzling, butter popping, ice clinking into a glass, a crowd murmur fading to café quiet. Sound-design ASMR story. Posted at 8 PM as the dinner rush begins.</div></li>
+        <li><span class="n">S3</span><div class="txt"><strong>Monsoon Alert Story</strong><span class="guj">"Varsad aave chhe. Road chamkase. Glass ready chhe."</span>When Ahmedabad's IMD issues rain alerts, post a campaign-branded story: "The city's about to get beautiful. We're ready with the cold drinks." Real-time reactive content tied to the city's weather.</div></li>
+        <li><span class="n">S4</span><div class="txt"><strong>"Where Are You Right Now?" Poll</strong><span class="guj">"Tame kyaa cho? Aavi jaao."</span>Options: Manek Chowk / Riverfront / SG Highway / In bed (wrong answer). Each option is a photo of that location at night. Drives location-specific FOMO. Results reposted as a city census of the night.</div></li>
+        <li><span class="n">S5</span><div class="txt"><strong>The 60-Second Mango Film</strong>A micro-documentary in Stories: mango sourced from Gujarat, photographed in the market, arriving in the café, being prepared, served, and finally the reaction on someone's face on first sip. 6 slides. No copy. Pure visual narration.</div></li>
+        <li><span class="n">S6</span><div class="txt"><strong>Night Route Recommend — Collab Story</strong><span class="guj">"Aaje konsa route laiya tame?"</span>Weekly: the café recommends the ultimate Ahmedabad night route. Starts at the riverfront, comes through Manek Chowk, ends at the café. Literal Google Maps screenshot embedded in campaign design. Community navigation + brand endpoint.</div></li>
+        <li><span class="n">S7</span><div class="txt"><strong>Real Customer Quote Card — Gujarati</strong>Screenshot of a DM or Google Review in Gujarati, reformatted as a beautiful editorial quote card in campaign typography. Amber on black. The customer's name and neighbourhood below: "— Priya, Satellite." Community voice as premium content.</div></li>
+        <li><span class="n">S8</span><div class="txt"><strong>Tonight's Specials — Cinematically Presented</strong><span class="guj">"Aaj raat shun banana chhe — jovun chhe?"</span>Story reveal format: black screen → drink name appears letter by letter in Cormorant italic → ingredient appears → price appears → "Available until midnight." The menu drop treated as a film reveal. Exclusivity through presentation.</div></li>
+        <li><span class="n">S9</span><div class="txt"><strong>Sunday Riverfront Music Story</strong><span class="guj">"Sunday = Riverfront + Music + Keri Crown."</span>Every Sunday: content from the Sabarmati riverfront music gatherings. Live performances, crowds, energy — followed by a cut to the café. "Before or after?" Interactive story. The city's social ritual embedded in brand rhythm.</div></li>
+        <li><span class="n">S10</span><div class="txt"><strong>Last 30 Minutes — Urgency Close</strong><span class="guj">"Aa raat ni akhri kahani che. 30 minute baki."</span>Every night at 11:30 PM: a poetic story saying "30 minutes left of this night. 30 minutes left for the last glass. The city will sleep soon. Will you?" Creates urgency without promotion language. The night itself is the product.</div></li>
+      </ul>
+
+      <div class="rule"></div>
+
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--amber-light);margin-bottom:1.5rem;font-style:italic;">5 Carousel Concepts — Alive & Vibrant</h3>
+      <div class="grid-2" style="margin-bottom:1.5rem;">
+        <div class="card pink-border">
+          <span class="card-label pink">Carousel 01</span>
+          <div class="card-title" style="font-size:1.2rem;">"Manek Chowk to Your Table"</div>
+          <p class="card-body">8-slide visual journey: slide 1 — the madness of Manek Chowk at midnight, all neon and steam and crowds. Each subsequent slide moves closer into the café — the street, the entrance, the bar, the table, the glass. Slide 8: the cold Keri Crown arriving. The carousel IS the experience of arriving from the city's chaos into the café's curated energy. Caption: <em>"Aakhi Amdavad laine aavya."</em></p>
+        </div>
+        <div class="card">
+          <span class="card-label">Carousel 02</span>
+          <div class="card-title" style="font-size:1.2rem;">"What Every Summer in Ahmedabad Sounds Like"</div>
+          <p class="card-body">7 slides — each slide is a sound mapped to a visual: garba echoes (photo of old city at night), scooter engine (a bike parked outside a glowing café), chai glass clink (chai stall steam), mango drip (close-up of kulfi melting), rain on road (wet neon-reflected road), Gujarati conversation (two people at a café table), cold brew pour (ASMR). The campaign's sound chapter as a visual carousel.</p>
+        </div>
+        <div class="card blue-border">
+          <span class="card-label blue">Carousel 03</span>
+          <div class="card-title" style="font-size:1.2rem;">"Night Routes of Amdavad" — Visual Map</div>
+          <p class="card-body">7 slides mapping each night route with cinematic photography. Slide 1: "Route 1 — Riverfront." Then 6 more slides, each a neighbourhood, each a visual mood. Last slide: "All roads end here." The carousel functions as a love letter to the city AND a soft campaign map. Share rate among Ahmedabad residents will be extremely high — people share what represents their city.</p>
+        </div>
+        <div class="card green-border">
+          <span class="card-label green">Carousel 04</span>
+          <div class="card-title" style="font-size:1.2rem;">"Taste the City — Summer Menu, Illustrated"</div>
+          <p class="card-body">10 slides — each a drink or dessert as a hand-drawn illustration on cream paper. Illustrated in vibrant watercolour-adjacent style: mango yellow, paan green, neon pink accents. Each item has its Gujarati name, its English name, a 2-line sensory description. The menu as art book. People save these for the aesthetic, stay for the item.</p>
+        </div>
+      </div>
+      <div class="card" style="max-width:520px;">
+        <span class="card-label">Carousel 05</span>
+        <div class="card-title" style="font-size:1.2rem;">"100 People, 100 Amdavad Summer Nights"</div>
+        <p class="card-body">Community project: collect 100 one-line descriptions from Ahmedabad residents of their best summer night memory. Format each as an amber-on-black typography card with the person's first name and area. Release as a 10-part carousel series of 10 quotes each over 10 weeks. By slide 100, the campaign has become a city archive. The brand becomes the keeper of Ahmedabad's collective summer memory.</p>
+      </div>
+
+      <div class="rule-neon" style="margin-top:2rem;"></div>
+
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--amber-light);margin-bottom:1.5rem;font-style:italic;">5 Reel Concepts — Maximum City Energy</h3>
+      <div class="grid-2">
+        <div class="card">
+          <span class="card-label">Reel 01 — Campaign Film</span>
+          <div class="card-title" style="font-size:1.2rem;">"Amdavad Ni Raat" — The 90-Second Cinema</div>
+          <p class="card-body">Opens on 42°C Ahmedabad at noon — harsh light, empty streets, a single melting kulfi on a chaat stall. Time-lapse to dusk: the city fills. 6 PM — scooters, families, evening walks. 8 PM — Manek Chowk ignites, neon signs glow, steam rises. 10 PM — the café. Cold glass. Warm light. A table of friends mid-laugh. Voice-over in Gujarati: <em>"Raat jivi levani hoy toh aa rite." </em>Score: ektara + slow electronic.</p>
+        </div>
+        <div class="card pink-border">
+          <span class="card-label pink">Reel 02 — Food Chaos</span>
+          <div class="card-title" style="font-size:1.2rem;">30 Seconds of Pure Ahmedabad Food Energy</div>
+          <p class="card-body">Fast-cut, vibrant, chaotic: butter sizzling, mango dripping, cold brew pouring, ice clinking, kulfi melting, hands reaching, glasses clinking, steam rising, the city glowing through the window, someone taking the first sip, their expression. Total: 28 cuts in 30 seconds. Set to a high-energy Gujarati folk-electronic remix. No dialogue. Pure sensory assault. Stop-the-scroll guaranteed. <em>"Aa toh asli Amdavadi summer chhe."</em></p>
+        </div>
+        <div class="card">
+          <span class="card-label">Reel 03 — Night Route Film</span>
+          <div class="card-title" style="font-size:1.2rem;">A Drive Through Amdavad At Night</div>
+          <p class="card-body">POV Reel from a moving scooter — windows down, night air, the city passing by. Riverfront. Law Garden lights. CG Road pink neon. SG Highway stretch. Old city pol — narrow amber-lit alleyway. The café sign appearing ahead. Pulling up. Parking. Walking in. Sitting down. Glass arriving. One exhale. <em>"Amdavad suve nathi. Ane aapde pan nahi."</em> Ambient city sounds, no music until the very end.</p>
+        </div>
+        <div class="card blue-border">
+          <span class="card-label blue">Reel 04 — Sunday Music</span>
+          <div class="card-title" style="font-size:1.2rem;">Riverfront Sunday → Café Sunday</div>
+          <p class="card-body">Captures the full Sunday Ahmedabad youth ritual: the riverfront music gathering with live indie/folk performance, the crowd, the lights, the energy — and then, the post-music café moment. The same people, now at a table, cold drinks in hand, still humming. The Reel captures the rhythm of an Ahmedabad Sunday so specifically that every Amdavadi will share it with someone and say "bhai, aa toh aapni j life chhe."</p>
+        </div>
+      </div>
+      <div class="card green-border" style="margin-top:1.4rem;max-width:520px;">
+        <span class="card-label green">Reel 05 — Viral Format</span>
+        <div class="card-title" style="font-size:1.2rem;">"You Know You're Amdavadi When…" Series</div>
+        <p class="card-body">6-part Reel series: <em>"You know you're Amdavadi when you can eat Manek Chowk khichu AND a cortado in the same night and feel nothing about it." / "...when you call 42°C 'thodu garam' and 22°C 'saras raat'." / "...when the riverfront IS your living room."</em> Ends each with the café. High-identity content. Every Amdavadi will tag 5 people. Community-driven virality.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ S05 NEW — NIGHT ROUTES ═══ -->
+<hr class="divider">
+<div class="neon-section">
+<section class="section">
+  <span class="section-number">05 — Night Routes of Ahmedabad</span>
+  <h2 class="section-heading">The <span class="neon-pink">City</span> as <em>Campaign</em></h2>
+  <p class="section-lead">
+    <span class="guj">"Amdavad na raasta raat ma bole chhe."</span><br>
+    Ahmedabad's roads speak differently at night. Seven routes. Seven emotional chapters. Each one a reason to be out after dark — and a reason to come back to the café after.
+  </p>
+
+  <div class="grid-2" style="margin-bottom:1.5rem;">
+
+    <div class="route-card">
+      <div class="route-number">01</div>
+      <span class="route-pin amber">📍 Sabarmati Riverfront</span>
+      <div class="route-name">Riverfront Nights</div>
+      <div class="route-guj">"Nadi kinare raat — Amdavad ni sabse khoobsurat aadat."</div>
+      <div class="route-body">The Sabarmati Riverfront is Ahmedabad's living room after 7 PM. Families walking, couples photographing, teenagers with earphones and cold drinks, the distant sound of a street musician, the city reflected in the moving water. On Sunday evenings, live indie and folk performances draw crowds of hundreds — young Ahmedabad's most authentic cultural ritual, completely free, completely beautiful. The campaign positions itself as the riverfront's perfect companion — <strong>come here first, come to us after, or reverse the order; either way, the night is complete.</strong></div>
+      <div class="route-tags">
+        <span class="route-tag" style="color:var(--amber);border-color:rgba(232,160,48,0.3);">Blue Hour Photography</span>
+        <span class="route-tag" style="color:var(--neon-blue);border-color:rgba(0,207,255,0.25);">Sunday Music Sessions</span>
+        <span class="route-tag" style="color:var(--paan-green);border-color:rgba(44,221,136,0.25);">Family & Couples</span>
+      </div>
+    </div>
+
+    <div class="route-card">
+      <div class="route-number">02</div>
+      <span class="route-pin pink">📍 Manek Chowk</span>
+      <div class="route-name">Manek Chowk After Midnight</div>
+      <div class="route-guj">"Manek Chowk — jyaa raat asli thay chhe."</div>
+      <div class="route-body">By day, a jewellery market. By midnight, the most electrically alive food theatre in all of India. Hundreds of food stalls erupt from the cobblestones after 9 PM — sizzling Jain dishes, overflowing cheese sandwiches, steaming Gujarati fast food, fresh juices, falooda towers. The air smells of butter and cardamom and petrol and something sweet you can't quite identify. Neon signs in Gujarati compete with each other for brightness. <strong>Manek Chowk is the campaign's spiritual ancestor</strong> — the energy this café distils into a premium glass. Every piece of campaign content eventually references this midnight square.</div>
+      <div class="route-tags">
+        <span class="route-tag" style="color:var(--neon-pink);border-color:rgba(255,46,122,0.3);">Neon Food Chaos</span>
+        <span class="route-tag" style="color:var(--amber);border-color:rgba(232,160,48,0.3);">Midnight Street Food</span>
+        <span class="route-tag" style="color:var(--traffic-red);border-color:rgba(255,61,26,0.3);">Youth Energy</span>
+      </div>
+    </div>
+
+    <div class="route-card">
+      <div class="route-number">03</div>
+      <span class="route-pin blue">📍 SG Highway</span>
+      <div class="route-name">SG Highway Long Drives</div>
+      <div class="route-guj">"SG Highway pe windows khol. Raat ni hawa saathe."</div>
+      <div class="route-body">The SG Highway is Ahmedabad's spine of modern aspiration — wide, lit, lined with gleaming malls, cafés, and the steady glow of a city that has money and knows how to use it. Night drives on SG Highway are a ritual for Ahmedabad's youth: windows down, music up, the city a stream of moving light. It is where the campaign's audience lives, drives, and decides where to stop. <strong>The café is the answer to every "where should we go?" asked on this road after 9 PM.</strong> SG Highway digital boards will carry the campaign's most cinematic one-liners.</div>
+      <div class="route-tags">
+        <span class="route-tag" style="color:var(--neon-blue);border-color:rgba(0,207,255,0.25);">Drive-Thru Culture</span>
+        <span class="route-tag" style="color:var(--amber);border-color:rgba(232,160,48,0.3);">Modern Ahmedabad</span>
+        <span class="route-tag" style="color:var(--led-purple);border-color:rgba(204,68,255,0.25);">Night Commerce</span>
+      </div>
+    </div>
+
+    <div class="route-card">
+      <div class="route-number">04</div>
+      <span class="route-pin amber">📍 CG Road</span>
+      <div class="route-name">CG Road Glow</div>
+      <div class="route-guj">"CG Road raat ma chamke chhe — tame jaao to khaber pade."</div>
+      <div class="route-body">CG Road is Ahmedabad's answer to every city's most stylish commercial strip — and at night, it glows with a particular quality of light that is entirely its own. The mix of boutique signage, restaurant neon, café windows spilling warm amber onto the pavement, and the constant flow of evening pedestrians creates a visual texture that photographers queue to capture. <strong>After a monsoon shower, CG Road's reflections are some of the most beautiful urban images in India</strong> — pink and amber neon doubled in every puddle, autos and scooters creating blurred streaks of colour. This is where the campaign's most striking rain-reflection photography is shot.</div>
+      <div class="route-tags">
+        <span class="route-tag" style="color:var(--neon-pink);border-color:rgba(255,46,122,0.3);">Neon Reflections</span>
+        <span class="route-tag" style="color:var(--amber);border-color:rgba(232,160,48,0.3);">Monsoon Beauty</span>
+        <span class="route-tag" style="color:var(--sign-teal);border-color:rgba(0,221,204,0.25);">Street Photography</span>
+      </div>
+    </div>
+
+    <div class="route-card">
+      <div class="route-number">05</div>
+      <span class="route-pin purple">📍 Sindhu Bhavan Road</span>
+      <div class="route-name">Sindhu Bhavan Café Culture</div>
+      <div class="route-guj">"Sindhu Bhavan = Amdavad no café capital. Aa j sach chhe."</div>
+      <div class="route-body">The Sindhu Bhavan Road strip has emerged as Ahmedabad's most concentrated zone of aspirational café and restaurant culture — where the city's young professionals, students, and creatives gather on weeknights and weekends. The strip has its own energy: slightly more curated than SG Highway, slightly more raw than the hotel zones. <strong>This is the campaign's primary cultural home.</strong> The café's positioning on or near this strip is not incidental — it is a statement of which conversation the brand is entering. The Sindhu Bhavan crowd expects quality, recognises authenticity, and shares obsessively.</div>
+      <div class="route-tags">
+        <span class="route-tag" style="color:var(--led-purple);border-color:rgba(204,68,255,0.25);">Café Capital</span>
+        <span class="route-tag" style="color:var(--amber);border-color:rgba(232,160,48,0.3);">Gen Z Density</span>
+        <span class="route-tag" style="color:var(--neon-pink);border-color:rgba(255,46,122,0.3);">Creator Culture</span>
+      </div>
+    </div>
+
+    <div class="route-card">
+      <div class="route-number">06</div>
+      <span class="route-pin green">📍 Law Garden</span>
+      <div class="route-name">Law Garden Lights & Old City Pol</div>
+      <div class="route-guj">"Law Garden raat ma — chanachur ane lights saathe."</div>
+      <div class="route-body">Law Garden at night is Ahmedabad's most democratic public space — the famous evening market of chanachur, kulfi, embroidered textiles, silver jewellery, and the constant comfortable noise of families and students sharing space without hierarchy. The string lights over the stalls, the old neem trees lit from below, the mix of ages and incomes — it is the city's most human space. <strong>The old Ahmedabad pol streets nearby are their own cinematic universe</strong> — narrow lanes in amber light, carved wooden facades, the sense that time has made a deliberate exception to continue here. The campaign's heritage photography all comes from this geography.</div>
+      <div class="route-tags">
+        <span class="route-tag" style="color:var(--paan-green);border-color:rgba(44,221,136,0.25);">Heritage Aesthetics</span>
+        <span class="route-tag" style="color:var(--amber);border-color:rgba(232,160,48,0.3);">Democratic Culture</span>
+        <span class="route-tag" style="color:var(--ivory-dim);border-color:rgba(197,186,160,0.25);">Old Ahmedabad Soul</span>
+      </div>
+    </div>
+
+    <div class="route-card" style="grid-column:1/-1;">
+      <div class="route-number">07</div>
+      <span class="route-pin amber">📍 The Late-Night Chai Stall Circuit</span>
+      <div class="route-name">Late-Night Food Ritual Ahmedabad</div>
+      <div class="route-guj">"Raat na 12 vage pachi chai pivo. Amdavad ni tradition chhe."</div>
+      <div class="route-body">
+        The most Amdavadi experience of all — the late-night chai circuit. After midnight, when most cities are sleeping, a network of chai stalls, cutting chai vendors, and all-night snack spots are at their absolute peak. <strong>The clientele is the entire cross-section of Ahmedabad:</strong> auto drivers taking their break, students who've been at the library until it closed, couples on long-drives, construction workers on the night shift, theatre actors post-performance, and the city's night owls who simply cannot go home while the city still has something to say. The campaign photographs this circuit not as poverty tourism but as <strong>cultural celebration</strong> — the chai stall as Ahmedabad's most egalitarian luxury. Our café is not in competition with it. We are in conversation with it. Different prices. Same soul.
+      </div>
+      <div class="route-tags" style="margin-top:1.2rem;">
+        <span class="route-tag" style="color:var(--amber);border-color:rgba(232,160,48,0.3);">Post-Midnight Energy</span>
+        <span class="route-tag" style="color:var(--neon-pink);border-color:rgba(255,46,122,0.3);">All Social Classes</span>
+        <span class="route-tag" style="color:var(--mango-bright);border-color:rgba(255,165,32,0.3);">Street Food Theatre</span>
+        <span class="route-tag" style="color:var(--paan-green);border-color:rgba(44,221,136,0.25);">Cultural Authenticity</span>
+        <span class="route-tag" style="color:var(--sign-teal);border-color:rgba(0,221,204,0.25);">Chai Culture</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+</div>
+
+<!-- ═══ S06 NEW — SOUNDS OF AMDAVAD ═══ -->
+<hr class="divider">
+<section class="section">
+  <span class="section-number">06 — Sounds of Ahmedabad Nights</span>
+  <h2 class="section-heading">Close Your Eyes.<em> You're Here.</em></h2>
+  <p class="section-lead">
+    <span class="guj">"Aankho band karo. Sun — aa Amdavad ni raat chhe."</span><br>
+    The campaign has a sound. Not a jingle. A symphony of the city — built from everything that makes Ahmedabad feel like itself after dark.
+  </p>
+
+  <div class="music-bar">
+    <span style="height:12px;background:var(--amber);"></span>
+    <span style="height:25px;background:var(--mango);"></span>
+    <span style="height:38px;background:var(--neon-pink);"></span>
+    <span style="height:20px;background:var(--amber);"></span>
+    <span style="height:44px;background:var(--neon-blue);"></span>
+    <span style="height:18px;background:var(--paan-green);"></span>
+    <span style="height:35px;background:var(--led-purple);"></span>
+    <span style="height:28px;background:var(--amber);"></span>
+    <span style="height:40px;background:var(--neon-pink);"></span>
+    <span style="height:15px;background:var(--sign-teal);"></span>
+  </div>
+
+  <div class="two-col">
+    <div class="sidebar-sticky">
+      <div class="card">
+        <span class="card-label">Campaign Audio Architecture</span>
+        <p class="card-body" style="line-height:2.0;">
+          The campaign's sound world is built in layers — like Ahmedabad itself. An outer layer of city noise (traffic, scooters, distant garba). A middle layer of social warmth (conversations, laughter, clinking glass). An inner layer of the café (cold brew pour, ice, low music). <strong style="color:var(--amber);">The brand sound lives in the middle layer</strong> — where the city's energy meets intimate human connection. Every audio touchpoint — Reel audio, ASMR stories, the campaign film score, the in-café playlist — is drawn from this three-layer architecture.
+        </p>
+      </div>
+    </div>
+
+    <div>
+      <div class="sound-row">
+        <div class="sound-wave">
+          <span style="height:8px;background:var(--amber);animation-delay:0s;"></span>
+          <span style="height:22px;background:var(--amber);animation-delay:0.2s;"></span>
+          <span style="height:15px;background:var(--amber);animation-delay:0.4s;"></span>
+          <span style="height:28px;background:var(--amber);animation-delay:0.6s;"></span>
+          <span style="height:12px;background:var(--amber);animation-delay:0.8s;"></span>
+        </div>
+        <div>
+          <div class="sound-title">Distant Garba Echoes</div>
+          <div class="sound-guj">"Garba na taal — raat ni pehchaan."</div>
+          <div class="sound-desc">Not full garba — the distant echo. A dhol beat carried on a warm summer wind from three streets away. It positions the city in time and season immediately. For anyone from Ahmedabad, this sound IS summer. Used in the campaign film's opening, playing under the heat-of-day footage before the transformation to night.</div>
+        </div>
+      </div>
+
+      <div class="sound-row">
+        <div class="sound-wave">
+          <span style="height:18px;background:var(--neon-pink);animation-delay:0.1s;"></span>
+          <span style="height:30px;background:var(--neon-pink);animation-delay:0.25s;"></span>
+          <span style="height:10px;background:var(--neon-pink);animation-delay:0.45s;"></span>
+          <span style="height:26px;background:var(--neon-pink);animation-delay:0.65s;"></span>
+          <span style="height:20px;background:var(--neon-pink);animation-delay:0.85s;"></span>
+        </div>
+        <div>
+          <div class="sound-title">Scooter Engines & Auto Horns</div>
+          <div class="sound-guj">"Auto ni peak — Amdavad nu signature song."</div>
+          <div class="sound-desc">The particular sound of an Ahmedabad auto-rickshaw horn is unlike any other city's. Slightly higher pitch. Slightly more insistent. Used in the background of Night Route content — not as noise, as rhythm. Scooter engines starting outside the café serve as a natural outro to night content. The city's mechanical music.</div>
+        </div>
+      </div>
+
+      <div class="sound-row">
+        <div class="sound-wave">
+          <span style="height:14px;background:var(--sign-teal);animation-delay:0.05s;"></span>
+          <span style="height:28px;background:var(--sign-teal);animation-delay:0.2s;"></span>
+          <span style="height:20px;background:var(--sign-teal);animation-delay:0.4s;"></span>
+          <span style="height:30px;background:var(--sign-teal);animation-delay:0.6s;"></span>
+          <span style="height:16px;background:var(--sign-teal);animation-delay:0.8s;"></span>
+        </div>
+        <div>
+          <div class="sound-title">Chai Glass Clink & Tea Pour</div>
+          <div class="sound-guj">"Kachi chai ni avaz — ghare aavya jevo feel."</div>
+          <div class="sound-desc">The specific clatter-clink of a glass chai cup placed on a saucer in a chai stall. The sound of chai being poured from height — the Ahmedabad ritual of making tea foam through distance. This is the ASMR of the city. Used in contrast with the cold brew pour in the campaign — the old sound versus the new. Both equally beautiful. Both equally Ahmedabad.</div>
+        </div>
+      </div>
+
+      <div class="sound-row">
+        <div class="sound-wave">
+          <span style="height:20px;background:var(--paan-green);animation-delay:0.15s;"></span>
+          <span style="height:10px;background:var(--paan-green);animation-delay:0.3s;"></span>
+          <span style="height:35px;background:var(--paan-green);animation-delay:0.5s;"></span>
+          <span style="height:18px;background:var(--paan-green);animation-delay:0.7s;"></span>
+          <span style="height:28px;background:var(--paan-green);animation-delay:0.9s;"></span>
+        </div>
+        <div>
+          <div class="sound-title">Indie Music & Riverfront Sessions</div>
+          <div class="sound-guj">"Riverfront naa Sunday — jyaan music free hoy chhe."</div>
+          <div class="sound-desc">The Sabarmati riverfront's Sunday music culture — live indie folk, Gujarati contemporary music, students with guitars. This sound belongs to this city's generation. It is optimistic, slightly melancholic, deeply beautiful. The campaign's in-café playlist begins where these sessions leave off — the transition from outdoor music to indoor intimacy.</div>
+        </div>
+      </div>
+
+      <div class="sound-row">
+        <div class="sound-wave">
+          <span style="height:25px;background:var(--neon-blue);animation-delay:0s;"></span>
+          <span style="height:38px;background:var(--neon-blue);animation-delay:0.18s;"></span>
+          <span style="height:15px;background:var(--neon-blue);animation-delay:0.36s;"></span>
+          <span style="height:32px;background:var(--neon-blue);animation-delay:0.54s;"></span>
+          <span style="height:22px;background:var(--neon-blue);animation-delay:0.72s;"></span>
+        </div>
+        <div>
+          <div class="sound-title">Traffic & Rain Ambience</div>
+          <div class="sound-guj">"Varsad padyo — ane Amdavad sunder thai gayu."</div>
+          <div class="sound-desc">Ahmedabad's traffic in dry weather is a low constant roar. When the first monsoon rain hits the city — usually in late June — everything changes. The rain on hot asphalt makes a hiss of release. Traffic slows. The city sounds softer. Ahmedabad's first rain is an event, and the rain sound is its announcement. The campaign's monsoon content pivot uses this sound as its opening frame.</div>
+        </div>
+      </div>
+
+      <div class="sound-row">
+        <div class="sound-wave">
+          <span style="height:16px;background:var(--mango-bright);animation-delay:0.1s;"></span>
+          <span style="height:32px;background:var(--mango-bright);animation-delay:0.28s;"></span>
+          <span style="height:22px;background:var(--mango-bright);animation-delay:0.46s;"></span>
+          <span style="height:40px;background:var(--mango-bright);animation-delay:0.64s;"></span>
+          <span style="height:18px;background:var(--mango-bright);animation-delay:0.82s;"></span>
+        </div>
+        <div>
+          <div class="sound-title">Manek Chowk Food Sizzle</div>
+          <div class="sound-guj">"Tawa par butter muko — Manek Chowk jaago."</div>
+          <div class="sound-desc">The sound of butter hitting a tawa at Manek Chowk is explosive — a crack-sizzle combination that immediately triggers hunger in anyone who has ever stood at those midnight stalls. It is the sound of Ahmedabad's appetite. Used in campaign food Reels as the opening sonic hook. Before the first visual frame, this sound tells you everything about the energy you're about to experience.</div>
+        </div>
+      </div>
+
+      <div class="sound-row">
+        <div class="sound-wave">
+          <span style="height:30px;background:var(--led-purple);animation-delay:0.05s;"></span>
+          <span style="height:18px;background:var(--led-purple);animation-delay:0.22s;"></span>
+          <span style="height:38px;background:var(--led-purple);animation-delay:0.40s;"></span>
+          <span style="height:14px;background:var(--led-purple);animation-delay:0.58s;"></span>
+          <span style="height:26px;background:var(--led-purple);animation-delay:0.76s;"></span>
+        </div>
+        <div>
+          <div class="sound-title">Gujarati Conversations in Café</div>
+          <div class="sound-guj">"Baek table na saad — Gujarati ma, English ma, dono ma."</div>
+          <div class="sound-desc">The specific sound of Gujarati being spoken in a café — the language has a warmth and a rhythm that is unmistakable. Table conversations that shift between Gujarati and English mid-sentence without pause. Laughter that is somehow specific to this city's brand of humour. This is the campaign's ambient sound of belonging. No subtitles needed. The feeling is universal: you are among people who understand each other.</div>
+        </div>
+      </div>
+
+      <div class="sound-row" style="border-bottom:none;">
+        <div class="sound-wave">
+          <span style="height:12px;background:var(--amber);animation-delay:0s;"></span>
+          <span style="height:28px;background:var(--neon-pink);animation-delay:0.15s;"></span>
+          <span style="height:20px;background:var(--amber);animation-delay:0.30s;"></span>
+          <span style="height:36px;background:var(--neon-blue);animation-delay:0.45s;"></span>
+          <span style="height:16px;background:var(--paan-green);animation-delay:0.60s;"></span>
+        </div>
+        <div>
+          <div class="sound-title">Cold Brew Pour — The Campaign Sonic Logo</div>
+          <div class="sound-guj">"Aa avaz sambhlo — summer sharu thai gayo."</div>
+          <div class="sound-desc">The sound of cold brew pouring over sphere ice in the signature glass — the crack of ice receiving liquid, the quiet rush of the pour, the final settling. This 3-second audio sequence IS the campaign's sonic identity. Used at the start of every Reel, at the end of every Story, as a WhatsApp status. It is the campaign's logo in sound form. Pavlovian, precise, and deeply pleasurable.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ S07 — CAMPAIGN MENU — ALIVE VERSION ═══ -->
+<hr class="divider">
+<div class="food-section">
+<section class="section">
+  <span class="section-number">07 — Campaign Menu — The Full Sensory Edition</span>
+  <h2 class="section-heading"><em>Taste</em> the City. <span class="neon-pink">Drink</span> the Night.</h2>
+  <p class="section-lead">
+    <span class="guj">"Keri no season chalu thai gayo. Tame ready cho?"</span><br>
+    The menu is not a list. It is Ahmedabad's summer compressed into cups, glasses, plates, and bowls — then served with the unhurried care of a city that has learned to enjoy itself properly.
+  </p>
+
+  <div class="sensation-strip">
+    <span class="sensation" style="color:var(--mango-bright);border-color:rgba(255,165,32,0.3);">🥭 Mango Season</span>
+    <span class="sensation" style="color:var(--neon-pink);border-color:rgba(255,46,122,0.3);">☕ Cold Brew</span>
+    <span class="sensation" style="color:var(--paan-green);border-color:rgba(44,221,136,0.25);">🧈 Butter Sizzle</span>
+    <span class="sensation" style="color:var(--neon-blue);border-color:rgba(0,207,255,0.25);">🧊 Sphere Ice</span>
+    <span class="sensation" style="color:var(--amber);border-color:rgba(232,160,48,0.3);">🌙 Midnight Energy</span>
+    <span class="sensation" style="color:var(--led-purple);border-color:rgba(204,68,255,0.25);">💧 Condensation</span>
+    <span class="sensation" style="color:var(--sign-teal);border-color:rgba(0,221,204,0.25);">🌿 Paan & Herbs</span>
+  </div>
+
+  <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--amber);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1.5rem;margin-top:2rem;">Mango Beverages — Keri Collection</h3>
+  <div class="grid-3" style="margin-bottom:3rem;">
+    <div class="product-card">
+      <div class="product-name">The Keri Crown</div>
+      <div class="product-gujarati">Signature Mango Cold Brew</div>
+      <div class="product-desc">Alphonso mango slow-pressed into 18-hour cold brew from single-origin Coorg estate. Finished with cardamom foam, a micro-pinch of Rann of Kutch pink salt, and served over a crystal sphere ice. The drink the campaign was built around. The mango pulp drips down the outside of the glass in summer heat. <strong>Do not wipe it. That drip IS the campaign.</strong></div>
+      <div class="product-sensation">"Pehli sip — aa j summer chhe."</div>
+      <div class="product-price">₹ 420</div>
+    </div>
+    <div class="product-card">
+      <div class="product-name">Sabarmati Sunrise</div>
+      <div class="product-gujarati">Mango Lassi Royale</div>
+      <div class="product-desc">Full-fat buffalo curd whipped to silk with Kesar mango — not blended, layered. Rose syrup from Ahmedabad's old bazaars runs in a pink ribbon through the yellow. Edible silver leaf floats on top. The glass is frosted. The drink is amber-gold. It photographs from any angle and it is devastatingly delicious in the first three sips before it becomes a ritual you slow down for.</div>
+      <div class="product-sensation">"Naani ni yaad aave chhe. Navi reet ma."</div>
+      <div class="product-price">₹ 380</div>
+    </div>
+    <div class="product-card">
+      <div class="product-name">Aamba No Nasha</div>
+      <div class="product-gujarati">Raw Mango Tonic Cooler</div>
+      <div class="product-desc">Kairi (raw green mango) fermented in black salt and jaggery for 5 days, creating a shrub that is sour, deep, and complex. Poured over chilled tonic with floating mint. The colour is like pale jade — green-gold and translucent. It tastes of Gujarat before the mango is ripe, and it is somehow more satisfying than sweetness. Summer's impatient edge, bottled.</div>
+      <div class="product-sensation">"Kairi ni khattash — summer sharu thavani nishani."</div>
+      <div class="product-price">₹ 340</div>
+    </div>
+    <div class="product-card">
+      <div class="product-name">Aam Panna Royale</div>
+      <div class="product-gujarati">Fire-Roasted Raw Mango Elixir</div>
+      <div class="product-desc">Kairi roasted over open flame — the char adds a smokiness that transforms the traditional summer cooler into something alchemical. Saffron-steeped, mint-cooled, black-salted. Served with a smoked rim on the glass and a charred mango wedge. This is Manek Chowk energy translated into a refined beverage. Grandmother's recipe. Fine dining's plating.</div>
+      <div class="product-sensation">"Dadi ki yaad — ek sip ma."</div>
+      <div class="product-price">₹ 290</div>
+    </div>
+    <div class="product-card">
+      <div class="product-name">Mango Saffron Cold Matcha</div>
+      <div class="product-gujarati">Keri × Matcha — East Meets Gujarat</div>
+      <div class="product-desc">Japanese ceremonial matcha prepared cold, layered over a mango-saffron base. The green on amber effect in the glass is visually arresting. Tastes of umami first, mango second, saffron as a warm aftertaste. A drink that sounds impossible and tastes inevitable. The Instagram gold of the menu — photographed more than any other item in the collection.</div>
+      <div class="product-sensation">"Japan ane Gujarat — ek glass ma. Majama."</div>
+      <div class="product-price">₹ 460</div>
+    </div>
+    <div class="product-card">
+      <div class="product-name">Riverfront Fizz</div>
+      <div class="product-gujarati">Kokum & Lemon Shrub Soda</div>
+      <div class="product-desc">Kokum from Konkan, lemon from Ahmedabad's own citrus markets, house-fermented into a deep crimson shrub, poured over sparkling water. The colour is the exact pink-purple of an Ahmedabad summer sunset. Served without ice — the effervescence is the cooling. Light, acidic, and impossibly refreshing. The drink for people who think they don't like coffee.</div>
+      <div class="product-sensation">"Sabarmati na rang ma chhe aa drink."</div>
+      <div class="product-price">₹ 280</div>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--amber);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1.5rem;">Cold Coffees — Midnight Collection</h3>
+  <div class="grid-3" style="margin-bottom:3rem;">
+    <div class="product-card">
+      <div class="product-name">Midnight CG</div>
+      <div class="product-gujarati">Black Amber Cold Brew</div>
+      <div class="product-desc">Named for CG Road at midnight when the neon bleeds into the wet road and the city looks like a painting someone made in amber and black. 24-hour cold brew from Coorg estate — deep, chocolatey, assertive. Served over black sphere ice with a single thread of raw wildflower honey drawn on the surface like a brushstroke. Dark, precise, no apology, no milk. Exactly like CG Road at midnight.</div>
+      <div class="product-sensation">"CG Road jevi j — dark ane chamakdar."</div>
+      <div class="product-price">₹ 380</div>
+    </div>
+    <div class="product-card">
+      <div class="product-name">Pol Café Latte</div>
+      <div class="product-gujarati">Heritage Spiced Cold Latte</div>
+      <div class="product-desc">The spice blend of old Ahmedabad's bazaars — green cardamom, dried rose petal, a trace of fennel (the spices traded for centuries in the city's cloth and spice markets) — infused into oat milk, poured cold over double-pulled espresso. It tastes of old city and new world simultaneously. Of coming home and arriving somewhere new. This is the most specifically Ahmedabadi coffee on the menu.</div>
+      <div class="product-sensation">"Pol ma phelay, café ma piyo."</div>
+      <div class="product-price">₹ 360</div>
+    </div>
+    <div class="product-card">
+      <div class="product-name">Raat No Rang</div>
+      <div class="product-gujarati">Espresso Tonic — Amber Edition</div>
+      <div class="product-desc">House-made jaggery-vanilla syrup poured over ice in a tall glass. Chilled tonic water added. Then a double espresso shot floated on top — the colours arrange themselves: dark above, amber below, a transition in the middle that is exactly the colour of an Ahmedabad evening. It photographs itself. It tastes of contradiction — bitter, sweet, bright, deep. Drink it before it blends.</div>
+      <div class="product-sensation">"Raat no rang — amber, dark, ane sunder."</div>
+      <div class="product-price">₹ 390</div>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--amber);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1.5rem;">Elevated Chaas — Amdavadi Soul</h3>
+  <div class="grid-3" style="margin-bottom:3rem;">
+    <div class="product-card">
+      <div class="product-name">The Editorial Chaas</div>
+      <div class="product-gujarati">Premium Spiced Buttermilk</div>
+      <div class="product-desc">Gujarat's most democratic drink — the chaas that every Amdavadi household has drunk for generations — reimagined for the luxury table without losing a single element of its soul. Hand-churned full-fat curd, thinned with water touched by roasted cumin, fresh curry leaf oil, white pepper, a micro-dash of hing, and a flash of lime. Served in a hand-thrown ceramic vessel that retains cold. The most honest drink on the menu. Also the most Gujarati.</div>
+      <div class="product-sensation">"Maa na haath ni yaad — beadroom table par."</div>
+      <div class="product-price">₹ 260</div>
+    </div>
+    <div class="product-card">
+      <div class="product-name">Jaljeera Royal Soda</div>
+      <div class="product-gujarati">Mint Cumin Sparkling Cooler</div>
+      <div class="product-desc">Traditional jaljeera — that North Indian-Gujarati crossover drink of mint, cumin, tamarind, black salt, and cooling spices — elevated with house-made concentrates and served over sparkling water. A drink that has been drunk on streets all over India, now given the same ceremony as a fine sparkling water in a European restaurant. Same flavour. Elevated occasion. This is what democratised luxury means.</div>
+      <div class="product-sensation">"Street drink. Premium feel. Ahiya j milse."</div>
+      <div class="product-price">₹ 240</div>
+    </div>
+    <div class="product-card">
+      <div class="product-name">Haldi Turmeric Latte</div>
+      <div class="product-gujarati">Golden Milk — Cold Edition</div>
+      <div class="product-desc">The ancient Indian golden milk — turmeric, ginger, black pepper, oat milk — served cold instead of warm, poured over ice, sweetened with date syrup from Kutch. The cold version is a revelation: lighter, brighter, and simultaneously medicinal and indulgent. The glass glows the exact colour of an Ahmedabad streetlight at 2 AM. Beautiful to hold. Even better to drink in this heat.</div>
+      <div class="product-sensation">"Haldi ane raat — ek navo chemistry."</div>
+      <div class="product-price">₹ 280</div>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--amber);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1.5rem;">Desserts & Food Moments</h3>
+  <div class="grid-2">
+    <div class="product-card">
+      <div class="product-name">Keri Kulfi — Drip Edition</div>
+      <div class="product-gujarati">Alphonso Mango Kulfi on Stone</div>
+      <div class="product-desc">A full-sized Alphonso mango kulfi served on a dark soapstone plate — saffron-yellow, dense, dripping as it melts (it will melt; that is the point). Served immediately. Eaten fast. Photographed faster. The drip of kulfi on the plate is the campaign's most iconic food visual. It requires no styling. The summer heat does the work. <em>"Jaldi kha — pighal rahi chhe."</em> (Eat fast — it's melting.)</div>
+      <div class="product-sensation">"Pighalti kulfi — summer ni sache saachi definition."</div>
+      <div class="product-price">₹ 220</div>
+    </div>
+    <div class="product-card">
+      <div class="product-name">Shrikhand Panna Cotta</div>
+      <div class="product-gujarati">Gujarat × Italy — Dessert Diplomacy</div>
+      <div class="product-desc">Traditional Gujarati shrikhand — saffron-steeped hung curd, cardamom-kissed — set in a panna cotta mould and plated on a mirror of mango coulis. A shard of rose-water almond brittle stands at an angle like a sail. This dessert is a statement of the brand's identity: we are from here, we have been everywhere, we have brought the best of both home. Served at exactly the right temperature.</div>
+      <div class="product-sensation">"Gujarat ane Italy — ek plate ma, ek prem ma."</div>
+      <div class="product-price">₹ 320</div>
+    </div>
+    <div class="product-card">
+      <div class="product-name">Butter Sizzle Sandwich</div>
+      <div class="product-gujarati">Hot Pan. Cold Night. One Bite.</div>
+      <div class="product-desc">The café's only hot item — by design. A thick-cut sandwich of cultured butter, aged cheese, and a Gujarati green chutney on sourdough, pressed on a cast-iron pan until the butter sizzles audibly. Served immediately — still sizzling in the plate. The sound of this sandwich arriving at the table is part of its flavour. It arrives in a cloud of butter steam. The entire café smells of it for 30 seconds. Conversation stops.</div>
+      <div class="product-sensation">"Aa avaz sambhlo — aa j Amdavad ni raat chhe."</div>
+      <div class="product-price">₹ 380</div>
+    </div>
+    <div class="product-card">
+      <div class="product-name">Manek Chowk After Dark Board</div>
+      <div class="product-gujarati">Sharing Plate — For Two or Four</div>
+      <div class="product-desc">The complete Amdavad midnight food ritual on one sharing board: a mini khichu with truffle butter and roasted sesame, a cold saffron rabdi shot glass with pistachio, a dark chocolate bark with dried mango and Kutch pink salt, two bites of masala cheese toast, and a small glass of house aam panna. Manek Chowk curated, elevated, shared. The board that turns a café table into a celebration.</div>
+      <div class="product-sensation">"Aakha Manek Chowk ne ek plate ma bandh karyo."</div>
+      <div class="product-price">₹ 580</div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ═══ S08 — VISUAL ART DIRECTION ═══ -->
+<hr class="divider">
+<section class="section">
+  <span class="section-number">08 — Visual Art Direction — Full Spectrum</span>
+  <h2 class="section-heading">Not Just <em>Amber</em>.<span class="neon-pink"> Neon.</span><span class="neon-blue"> Rain.</span> <em>Life.</em></h2>
+  <p class="section-lead">The original campaign was cinematic and minimal. The upgraded direction is all of that PLUS: vibrant, loud when the city is loud, alive with colour, crowded with food, and emotionally overwhelming in the way Ahmedabad summer nights actually are.</p>
+
+  <div class="grid-3">
+    <div class="card">
+      <span class="card-label">Two Visual Registers</span>
+      <p class="card-title" style="font-size:1.2rem;">Intimate & Explosive</p>
+      <p class="card-body">The campaign lives in two visual registers that alternate and create rhythm. <strong style="color:var(--amber);">Register One — Intimate:</strong> dark, minimal, amber-lit, the stillness of a café at 1 AM, a single glass, condensation, empty chairs. <strong style="color:var(--neon-pink);">Register Two — Explosive:</strong> neon, food chaos, butter steam, Manek Chowk, crowds, colour, drip, sizzle, laughter. The feed alternates. The story alternates. Neither cancels the other. This is Ahmedabad: intimate AND chaotic.</p>
+    </div>
+    <div class="card pink-border">
+      <span class="card-label pink">Colour Moments — Neon Upgrade</span>
+      <p class="card-title" style="font-size:1.2rem;">When Neon is Permitted</p>
+      <p class="card-body">Neon pink, electric blue, paan green, LED purple — these are used only in context: they are the colours of Ahmedabad's night signs, LED shop fronts, auto-rickshaw neon kits, and street food cart lighting. They are never used as a graphic design choice divorced from the city. The neon in this campaign is always <strong>earned by the city's actual light</strong>, reflected or captured. Never artificial. Always real Ahmedabad light, amplified.</p>
+    </div>
+    <div class="card blue-border">
+      <span class="card-label blue">Food Photography Direction</span>
+      <p class="card-title" style="font-size:1.2rem;">Drama in Every Drip</p>
+      <p class="card-body">Food photography is shot on location in the café and on city surfaces — wet marble, dark wood, pol stone floors. <strong style="color:var(--ivory);">The drip rule:</strong> every food image must show liquid in motion — mango dripping, kulfi melting, butter flowing, cold brew pouring. Motion signals freshness, abundance, and that uncontrollable summer heat that makes cold drinks urgent. Food in this campaign is never still. It is always in the act of happening.</p>
+    </div>
+    <div class="card">
+      <span class="card-label">Crowd & Social Framing</span>
+      <p class="card-title" style="font-size:1.2rem;">People, Not Props</p>
+      <p class="card-body">The people in campaign photography are never models in a photographic sense. They are real Ahmedabad residents — students, young professionals, couples, friend groups. The casting brief: <em>"Someone who would actually come here."</em> The photography style is candid-first, editorial-second. The moment is captured; then the light is adjusted. Never the reverse. Ahmedabad's skin tones — warm, brown, golden — are lit with amber light that makes every tone luminous.</p>
+    </div>
+    <div class="card green-border">
+      <span class="card-label green">The Humidity Visual</span>
+      <p class="card-title" style="font-size:1.2rem;">Condensation as Campaign Language</p>
+      <p class="card-body">Ahmedabad's pre-monsoon humidity is brutal and beautiful. The condensation on every cold glass is a campaign asset. Photographed in macro: each droplet catches and refracts the ambient light into tiny lanterns. A glass of cold chaas in 40°C heat immediately sweats a ring onto any surface. These rings — on marble, on wood, on paper — are photographed as still lifes. The evidence of cold in a hot city. This visual motif runs through everything.</p>
+    </div>
+    <div class="card">
+      <span class="card-label">Night Route Photography</span>
+      <p class="card-title" style="font-size:1.2rem;">The City Shoots Itself</p>
+      <p class="card-body">The night route content is shot handheld, always in motion, always at night. A camera stabiliser is used only for the wide street shots. The café content uses a fully locked-off tripod with single amber light. The contrast is deliberate: <strong style="color:var(--ivory);">the city is the handheld world</strong> — moving, energetic, unpredictable. <strong style="color:var(--amber);">The café is the still world</strong> — anchored, curated, present. One is what Ahmedabad is. The other is where you process it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ S09 — AI IMAGE PROMPTS ═══ -->
+<hr class="divider">
+<div class="neon-section">
+<section class="section">
+  <span class="section-number">09 — AI Image Generation Prompts — Full Neon Version</span>
+  <h2 class="section-heading">15 Prompts.<em> Full City.</em><span class="neon-pink"> No Limits.</span></h2>
+  <p class="section-lead">Upgraded for Leonardo AI, Midjourney v6, and Stable Diffusion XL. Each prompt now includes the neon, the food energy, and the full emotional spectrum of Ahmedabad's summer night.</p>
+
+  <div class="grid-2">
+    <div class="prompt-card">
+      <div class="prompt-num">Prompt 01 — Manek Chowk Midnight</div>
+      <div class="prompt-text">Manek Chowk Ahmedabad at midnight, explosive street food energy, neon pink and amber signs in Gujarati script glowing above steaming food stalls, crowds of people at long tables under harsh white tube lights, butter sizzling on cast iron tawas, steam rising into hot night air, mango juice stalls with hand-painted boards, auto-rickshaws parked at edges, chaotic beautiful cinematic street photography, warm and neon color palette, film grain, documentary realism, A24 cinematography aesthetic, photorealistic --ar 16:9</div>
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-num">Prompt 02 — Mango Crown Drip</div>
+      <div class="prompt-text">A tall glass of mango cold brew coffee on a dark wet marble café surface, orange mango pulp dripping slowly down the outside of the glass, condensation beads catching warm amber and neon pink light, sphere ice inside creating refractions, a blurred Ahmedabad street with neon signs visible through rain-streaked glass behind, cinematic food photography, vibrant mango yellow and deep espresso color story, dramatic lighting, film grain, liquid motion, ultra-detailed photorealistic --ar 4:5</div>
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-num">Prompt 03 — CG Road Rain Neon</div>
+      <div class="prompt-text">CG Road Ahmedabad immediately after first monsoon rain, wet road surface reflecting neon pink, electric blue, amber from shop signs in perfect mirror reflections, auto-rickshaws creating blurred neon light streaks, scooters parked outside a glowing warm café, low angle shot from road level, vibrant neon reflections in puddles, cinematic street photography, high contrast neon on black, film grain, monsoon atmosphere, Indian city night photography, photorealistic, A24 film still quality</div>
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-num">Prompt 04 — Riverfront Blue Hour</div>
+      <div class="prompt-text">Sabarmati Riverfront Ahmedabad at blue hour, sky transitioning from deep indigo to amber at horizon, hundreds of people walking along the promenade, a live street musician performing with a crowd gathered, string lights reflecting on moving water, a café to-go cup visible in foreground in someone's hand, cinematic wide shot, electric blue and warm amber duality, Ahmedabad city lights beginning to appear across the water, photorealistic, emotional and atmospheric, film grain --ar 16:9</div>
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-num">Prompt 05 — Kulfi Melt Drama</div>
+      <div class="prompt-text">Extreme close-up of a saffron-mango kulfi melting on a dark soapstone plate in summer heat, a single golden drip falling in slow motion catching amber café light, deep shadows, the kulfi surface showing melt texture, warm mango yellow and gold tones against near-black background, a café table partially visible, vibrant food photography, summer heat visible through the melting, ultra-detailed texture, film grain, dramatic lighting, photorealistic --ar 4:5</div>
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-num">Prompt 06 — Butter Sizzle Theatre</div>
+      <div class="prompt-text">Cast iron sandwich press in a café kitchen, butter sizzling and smoking dramatically, a thick sourdough sandwich with melting cheese and green chutney visible at edges, steam and butter smoke catching a single overhead kitchen light, cinematic food photography, warm orange and yellow sizzle tones, a second chef hand visible reaching in with a spatula, motion blur on the smoke, dramatic shadows, real kitchen energy, film grain, photorealistic, sensory and immediate</div>
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-num">Prompt 07 — Auto Rickshaw Neon Mirror</div>
+      <div class="prompt-text">Yellow Ahmedabad auto-rickshaw parked outside a café at night, the curved chrome side mirror perfectly reflecting and distorting the café's neon sign in amber and pink, wet road visible below, neon signboards glowing in background, cinematic street photography detail, warm and neon color palette, film grain, specifically Indian urban night aesthetic, the auto's yellow paint picking up multiple light sources, abstract beauty in a familiar object, photorealistic --ar 4:5</div>
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-num">Prompt 08 — Crowded Café Table</div>
+      <div class="prompt-text">Overhead shot of a full café table with four young Indian people around it, laughing mid-conversation, four different drinks including mango drinks and cold coffees with condensation, a shared dessert board being divided, phones face-down on the table, glasses leaving condensation rings on dark marble, warm amber pendant light above, candid documentary photography, Gen Z Ahmedabad café culture, vibrant and alive energy, film grain, warm Indian skin tones beautifully lit, photorealistic --ar 1:1</div>
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-num">Prompt 09 — SG Highway Night Drive</div>
+      <div class="prompt-text">POV from a moving car or scooter on SG Highway Ahmedabad at night, windows down, speed blur on road lights creating amber and white light streaks, modern glass-fronted malls and restaurants glowing in background, a café sign approaching on the right side, warm night air implied through wide-open window, cinematic motion, electric energy of a city at night, neon signage blur, Indian modern urban night photography, film grain, photorealistic, atmospheric</div>
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-num">Prompt 10 — Pol Street Amber</div>
+      <div class="prompt-text">Narrow old Ahmedabad pol street at night, ornate wooden carved facades on both sides, a single amber streetlight casting long warm shadows on ancient stone pavement, a café to-go cup left on a wooden step in foreground, the alley stretching into warm darkness behind, heritage architecture detail, cinematic depth, film grain, warm amber and deep brown palette, empty and atmospheric but implying recent presence, architectural heritage photography, photorealistic, poetic and melancholic</div>
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-num">Prompt 11 — Shrikhand Dessert Portrait</div>
+      <div class="prompt-text">A plated shrikhand panna cotta on dark slate, a mirror of mango coulis around it, a shard of rose-water almond brittle standing at an angle, scattered pistachios and saffron strands, a single drop of mango coulis mid-fall from a spoon above, warm amber restaurant light, cinematic fine dining food photography, Vogue editorial food aesthetic, deep shadows, golden and ivory color story, extreme detail on textures, photorealistic, luxury plating --ar 4:5</div>
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-num">Prompt 12 — Late Night Chai Stall</div>
+      <div class="prompt-text">A late-night chai stall in Ahmedabad at 1 AM, a kerosene stove flame glowing orange under a large vessel of boiling milk-tea, steam rising in thick clouds catching the single bare bulb light above, a weathered man pouring chai from great height into glass cups below creating foam, blurred figures of late-night patrons including auto drivers, the entire scene golden-orange and warm, documentary street photography, film grain, authenticity and warmth, deeply human, photorealistic</div>
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-num">Prompt 13 — Sunday Riverfront Music</div>
+      <div class="prompt-text">Sunday evening Sabarmati Riverfront Ahmedabad, a young musician performing folk-indie with an acoustic guitar under string lights, a crowd of young Ahmedabad people watching, some sitting on the promenade edge, cold drinks and café cups visible throughout the crowd, warm string lights, blue hour sky, the river visible and lit behind, music festival energy on a city promenade, documentary photography, film grain, joyful and alive, Indian youth culture, photorealistic --ar 16:9</div>
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-num">Prompt 14 — Neon Drink Portrait</div>
+      <div class="prompt-text">A tall glass of Raat No Rang espresso tonic on a dark marble surface, the drink layers visible — amber jaggery syrup below, tonic in middle, espresso floating above creating a gradient from dark to light gold, neon pink light from an adjacent sign reflecting as a hot streak on the glass surface, electric blue from another sign on the opposite side, condensation, film grain, luxury drink photography with neon city atmosphere, vibrant and cinematic, photorealistic --ar 4:5</div>
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-num">Prompt 15 — The Full City Night</div>
+      <div class="prompt-text">Aerial cinematic wide shot of Ahmedabad at night, the city glowing with a mixture of warm amber traditional streetlights in old city areas, neon commercial strips of CG Road and SG Highway, the dark ribbon of the Sabarmati river with riverfront lights reflected, the irregular warm glow of residential areas, the cold blue of glass commercial buildings, the whole city breathing and alive and beautiful from above, cinematic colour grade, film grain, a love letter from the sky, photorealistic --ar 21:9</div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ═══ S10 — PINTEREST ═══ -->
+<hr class="divider">
+<section class="section">
+  <span class="section-number">10 — Pinterest Strategy</span>
+  <h2 class="section-heading">The Aesthetic <em>Archive</em></h2>
+  <p class="section-lead"><span class="guj">"Pinterest par Amdavad ni ek navi duniya banavaani chhe."</span> — We are not entering Pinterest. We are creating a new aesthetic universe there and naming it after our city.</p>
+
+  <div class="grid-2">
+    <div>
+      <ul class="num-list">
+        <li><span class="n">P1</span><div class="txt"><strong>The Neon Night Series — 15 Pins</strong><span class="guj">"Amdavad raat ma — neon ma, amber ma, rain ma."</span>A systematic series of Ahmedabad night photography: neon reflections in rain puddles, CG Road from different angles, Manek Chowk signboards, auto-rickshaw chrome reflections. Each pin perfectly formatted for Pinterest's vertical format. Saves from global city-aesthetics, India travel, and café communities add reach without paid promotion.</div></li>
+        <li><span class="n">P2</span><div class="txt"><strong>Food Drip Aesthetics</strong><span class="guj">"Keri tapping — aa j summer aesthetics chhe."</span>10 extreme close-up food pins: mango dripping, kulfi melting, butter sizzling, cold brew pouring, chaas condensation. Each one styled for maximum save-ability. Food aesthetics communities on Pinterest have millions of followers globally. These pins reach audiences far beyond Ahmedabad — India, Southeast Asia, UK diaspora Gujaratis.</div></li>
+        <li><span class="n">P3</span><div class="txt"><strong>Gujarati Typography Art Prints</strong>Campaign taglines designed as printable art prints — amber on black, Cormorant Garamond, bilingual. Users can save and print. Pinterest treats high-quality printable content as its most searchable category. Every save extends organic reach.</div></li>
+        <li><span class="n">P4</span><div class="txt"><strong>The Ahmedabad Night Moodboard</strong>A definitive curated collage becoming the reference moodboard for <em>"Ahmedabad night aesthetic"</em> searches. Once established, this becomes the first result for that search term — a permanent organic SEO anchor for the campaign aesthetic.</div></li>
+        <li><span class="n">P5</span><div class="txt"><strong>Drink Recipe Cards — Illustrated</strong>Hand-illustrated recipe cards for each menu item, designed in a Gujarat-inspired folk art style with modern colour. Educational, aesthetic, and printable. High saves from food communities, recipe savers, and craft/illustration audiences.</div></li>
+      </ul>
+    </div>
+    <div>
+      <ul class="num-list">
+        <li><span class="n">P6</span><div class="txt"><strong>Café Interior Architecture</strong>Dark marble, pendant amber lights, condensation rings on glass surfaces, the visual texture of the café space. Reaches architecture, interior design, and hospitality communities globally. Creates aspiration beyond the city.</div></li>
+        <li><span class="n">P7</span><div class="txt"><strong>"Amdavad Nights Travel Guide" Pin</strong>A vertical long-pin formatted as a travel guide to Ahmedabad's best night spots — riverfront, Manek Chowk, pol streets, café. Travellers, NRI Gujaratis, and India travel communities save and share. The café appears as the final stop on every night route.</div></li>
+        <li><span class="n">P8</span><div class="txt"><strong>Condensation Macro Photography</strong>Ultra-close pins of condensation on cold glasses. Abstract beautiful. Reaches fine art photography, ASMR visual, and minimalist aesthetics communities. Gets shared in unexpected places — design forums, photography feeds, texture mood boards.</div></li>
+        <li><span class="n">P9</span><div class="txt"><strong>Gujarat Colour Palette Infographic</strong>A visual essay on the colours of an Ahmedabad summer night — each colour named in both Gujarati and English with its source (mango yellow from keri season, paan green from Law Garden market, etc.). Design communities and brand identity communities save colour palettes obsessively.</div></li>
+        <li><span class="n">P10</span><div class="txt"><strong>Sunday Rituals — Ahmedabad Edition</strong>A series of pins documenting the Sunday Ahmedabad ritual: riverfront music → Manek Chowk → café. A day-in-the-life format that the city's residents recognise and the world finds aspirational. <span class="guj">"Sunday = Amdavad ni apni bhasha."</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ S11 — SOUND/MUSIC ═══ -->
+<hr class="divider">
+<div class="dark-section">
+<section class="section">
+  <span class="section-number">11 — Soundtrack & Music Direction — Full Version</span>
+  <h2 class="section-heading">The Sound the<em> City Makes</em></h2>
+
+  <div class="music-bar">
+    <span style="height:10px;background:var(--amber);"></span>
+    <span style="height:20px;background:var(--mango);"></span>
+    <span style="height:30px;background:var(--neon-pink);"></span>
+    <span style="height:15px;background:var(--amber);"></span>
+    <span style="height:38px;background:var(--neon-blue);"></span>
+    <span style="height:12px;background:var(--paan-green);"></span>
+    <span style="height:28px;background:var(--led-purple);"></span>
+    <span style="height:22px;background:var(--amber);"></span>
+    <span style="height:42px;background:var(--neon-pink);"></span>
+    <span style="height:18px;background:var(--sign-teal);"></span>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <span class="card-label">Campaign Film Score</span>
+      <p class="card-title" style="font-size:1.2rem;">Three Movements</p>
+      <p class="card-body"><strong style="color:var(--amber);">Movement I — The Heat:</strong> Sparse. A single ektara, unaccompanied. The sound of waiting.<br><br><strong style="color:var(--neon-pink);">Movement II — The City Wakes:</strong> Tabla enters. Dhol in distance. Scooter engine as percussion. The city's sounds become the composition's rhythm section.<br><br><strong style="color:var(--neon-blue);">Movement III — The Night:</strong> Electronic ambient enters. Piano, slow. The ektara and tabla continue underneath. Ice sound on top. The city and the café, in one frame.</p>
+    </div>
+    <div class="card pink-border">
+      <span class="card-label pink">In-Café Playlist Arc</span>
+      <p class="card-title" style="font-size:1.2rem;">Music as Timekeeper</p>
+      <p class="card-body">
+        <strong style="color:var(--ivory);">6–8 PM:</strong> Aditya Rikhari, Prateek Kuhad — warm, familiar, conversation-friendly.<br>
+        <strong style="color:var(--amber);">8–10 PM:</strong> Arooj Aftab, Ritviz, Osho Jain — elevated, culturally rich, slightly louder.<br>
+        <strong style="color:var(--neon-pink);">10–12 AM:</strong> Coastal Counts, Leon Vynehall — electronic ambient, darker, smoother.<br>
+        <strong style="color:var(--neon-blue);">12–2 AM:</strong> Near silence. Ambient city sound only. The music steps aside for the conversations that have been building all night.
+      </p>
+    </div>
+    <div class="card">
+      <span class="card-label">Reel Audio Signatures</span>
+      <p class="card-title" style="font-size:1.2rem;">The Brand Sonic Identity</p>
+      <p class="card-body">Three distinctive audio hooks used across all campaign Reels:<br><br><strong style="color:var(--amber);">The Cold Pour:</strong> Cold brew over ice — 3 seconds. Opens every drink Reel.<br><br><strong style="color:var(--neon-pink);">The Sizzle:</strong> Butter on tawa — 2 seconds. Opens every food Reel.<br><br><strong style="color:var(--neon-blue);">The City Exhale:</strong> Ahmedabad ambient at 9 PM — cars, distant music, a breeze. Opens every Night Route Reel.<br><br>These three sounds become the campaign's audio logo — platform-native, emotionally coded, unmistakable.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ═══ S12 — MOCKUPS ═══ -->
+<hr class="divider">
+<section class="section">
+  <span class="section-number">12 — Mockups & Physical Brand World</span>
+  <h2 class="section-heading">The Brand<em> in Every Hand</em></h2>
+  <p class="section-lead"><span class="guj">"Tame glass pako chho — tame Amdavad pako chho."</span> When you hold the cup, you hold the city.</p>
+
+  <div class="grid-3">
+    <div class="card">
+      <span class="card-label">Cups & Cold Ware</span>
+      <p class="card-body" style="line-height:2.0;">Matte black cold cups with <strong>two variants</strong>: a campaign amber foil-stamp on one side, and a Gujarati poem on the other — a different phrase each week, collectible. The cup bottom: a small circle printed with tonight's date and <em>"Amdavad ni raat."</em> Take-away bags in deep espresso kraft with amber and neon-pink screen-print — the campaign typography mixed with a half-tone Ahmedabad cityscape silhouette on the reverse.</p>
+    </div>
+    <div class="card pink-border">
+      <span class="card-label pink">Wall Art — Café Interior</span>
+      <p class="card-body" style="line-height:2.0;">Three zones of wall treatment: <strong>Zone 1</strong> — a floor-to-ceiling mural of Manek Chowk at midnight, painted by a local Ahmedabad muralist in a style between documentary photography and expressionist painting. Neon pinks and ambers, crowded with detail. <strong>Zone 2</strong> — a single clean typographic wall: "Amdavad Ni Raat" in hand-lettered Gujarati calligraphy, amber on dark plaster. <strong>Zone 3</strong> — a gallery of rotating Ahmedabad night photography prints, changed monthly.</p>
+    </div>
+    <div class="card">
+      <span class="card-label">Tote & Wearables</span>
+      <p class="card-body" style="line-height:2.0;">Heavy canvas tote, espresso brown: front — the campaign Gujarati title vertical in amber. Back — a map of the Night Routes of Ahmedabad, printed as a beautiful abstract diagram. The tote is a functional piece of the city.<br><br>A limited-run campaign cap: dark navy, amber embroidery, "Amdavad Suve Nathi" in Gujarati script on the front panel. Designed to be worn on the exact night routes the campaign celebrates.</p>
+    </div>
+    <div class="card blue-border">
+      <span class="card-label blue">Digital & Phone</span>
+      <p class="card-body" style="line-height:2.0;">Seasonal phone wallpapers dropped free on Instagram Stories: <strong>Summer edition</strong> (amber and mango), <strong>Monsoon edition</strong> (neon reflections on wet road), <strong>Midnight edition</strong> (the full neon night palette). Reservation confirmation emails designed as a full-bleed cinematic poster with the booking details in campaign typography. WhatsApp business chat uses the campaign sonic logo as a message tone where possible.</p>
+    </div>
+    <div class="card">
+      <span class="card-label">Outdoor Billboards</span>
+      <p class="card-body" style="line-height:2.0;"><strong>SG Highway (40×20ft):</strong> The Keri Crown drip photograph, full bleed — mango yellow on dark background. One line: "Garam Shahar. Thandi Raat." Nothing else.<br><br><strong>CG Road (backlit, 20×10ft):</strong> The CG Road rain reflection photograph as the billboard's own background — the billboard IS the city photograph it references. Self-aware, beautiful, impossible to ignore.<br><br><strong>Manek Chowk (digital):</strong> Animated loop of the Manek Chowk mural photography with the campaign tagline typewriting on in Gujarati, then in English, then going dark.</p>
+    </div>
+    <div class="card green-border">
+      <span class="card-label green">Menu Design</span>
+      <p class="card-body" style="line-height:2.0;">A linen-bound booklet in deep espresso cloth — but the inside now has two sections. <strong>Section 1</strong> (the intimate version): ivory paper, Cormorant Garamond, illustrated ingredients. <strong>Section 2</strong> (the alive version): vibrant, colour-coded by drink category — mango section in warm yellow-orange, coffee section in deep espresso, chaas section in clean paan-green tint. A bookmark ribbon in neon pink. The menu itself communicates the campaign's dual register: intimate and alive.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ S13 — LANDING PAGE ═══ -->
+<hr class="divider">
+<div class="amber-section">
+<section class="section">
+  <span class="section-number">13 — Website Landing Page</span>
+  <h2 class="section-heading">Enter <em>the City.</em><span class="neon-pink"> Feel the Night.</span></h2>
+  <p class="section-lead">The landing page is a 60-second Ahmedabad summer night compressed into a scroll. You enter in heat. You leave in amber bliss.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <span class="card-label">Section 1 — Entry / Hero</span>
+      <p class="card-title" style="font-size:1.25rem;">Full Screen Video + Sound</p>
+      <p class="card-body">A slow-motion video loop: Ahmedabad at 6:30 PM — the exact moment the heat breaks and the city exhales. The light changes from harsh white to golden amber over 4 seconds. Played once, then holds on the café interior frame. Audio is on by default: the distant auto horn, then silence, then the cold brew pour. Over this: the campaign title appears. Gujarati first, then English. A single CTA: "Enter the Night." No navigation bar until after the first scroll.</p>
+    </div>
+    <div class="card pink-border">
+      <span class="card-label pink">Section 2 — The City Is the Menu</span>
+      <p class="card-title" style="font-size:1.25rem;">Horizontal Scroll, Each Neighbourhood</p>
+      <p class="card-body">A horizontal-scrolling section: 7 panels, each representing a Night Route of Ahmedabad. Each panel has a cinematic background photograph of that location + the route's emotional tagline in bilingual typography + a drink recommendation for that energy level. The visitor scrolls through the city before arriving at the café. They have been on the route before they walk through the door.</p>
+    </div>
+    <div class="card">
+      <span class="card-label">Section 3 — The Menu as Film</span>
+      <p class="card-title" style="font-size:1.25rem;">Each Drink Revealed Cinematically</p>
+      <p class="card-body">The menu section: each drink appears in a full-screen moment as you scroll. The Keri Crown: the mango drip photograph fills the screen, the name types on in amber, the description fades in below, the price appears last. Then it fades, and the next drink appears. 11 drinks. 11 cinematic moments. The menu has never felt more like a film.</p>
+    </div>
+    <div class="card blue-border">
+      <span class="card-label blue">Section 4 — Sounds & Community</span>
+      <p class="card-title" style="font-size:1.25rem;">The Ahmedabad Voices Section</p>
+      <p class="card-body">An audio-visual section: a background of the city at night (ambient sound, toggleable). Over it: floating Gujarati + English quote cards from real patrons. Clicking any card expands it and plays a 5-second audio clip of that person saying their quote. Scroll-triggered appearance. This section feels alive — the city speaking for itself through the people who live in it.</p>
+    </div>
+    <div class="card">
+      <span class="card-label">Section 5 — Reservation CTA</span>
+      <p class="card-title" style="font-size:1.25rem;">The Invitation</p>
+      <p class="card-body">Full-screen dark frame. A single amber line at the top. The campaign title in large Cormorant Garamond italic. Below: tonight's date and weather (live data). One button: "Book Your Table for Tonight." No other text. The CTA earns the visitor's click through the entire experience that preceded it — no hard sell, no benefit list. Just: you've seen the city. Now come be in it.</p>
+    </div>
+    <div class="card green-border">
+      <span class="card-label green">Technical Direction</span>
+      <p class="card-title" style="font-size:1.25rem;">Performance & Motion</p>
+      <p class="card-body">All scroll animations at 600–800ms ease-out cubic. Text reveals use a character-by-character typewriter effect on key headlines only. Video: 1080p, WebM format, autoplay muted, sound toggle clearly visible. Mobile version: full portrait video, simplified navigation, the horizontal scroll becomes a vertical section. Gujarati script tested for rendering across Android and iOS before launch. Page load target: under 2 seconds on mobile 4G.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ═══ S14 — CLIENT PRESENTATION ═══ -->
+<hr class="divider">
+<section class="section">
+  <span class="section-number">14 — Client Presentation Format</span>
+  <h2 class="section-heading">Present the<em> Night.</em> Not the Deck.</h2>
+  <p class="section-lead">A campaign of this emotional and cultural scale is not pitched. It is experienced. The client should feel Ahmedabad before they approve anything about it.</p>
+
+  <div class="grid-2" style="margin-bottom:2rem;">
+    <div class="card">
+      <span class="card-label">Physical Environment Setup</span>
+      <p class="card-body" style="line-height:2.0;">Request a meeting room that can be darkened. Arrive 20 minutes early. Set the room temperature slightly warmer than comfortable — you want the client to feel the faintest memory of Ahmedabad summer heat. Then: lower the lights. On the screen, no slide yet — just the ambient sound design of the campaign. Scooter engine, distant music, the city. Let it play for 90 seconds. Then: the title appears. This is not a trick. This is how the campaign begins — it earns attention through sensory experience, not information.</p>
+    </div>
+    <div class="card pink-border">
+      <span class="card-label pink">Presentation Arc</span>
+      <p class="card-body" style="line-height:2.0;">
+        <strong style="color:var(--ivory);">The City (8 min):</strong> The city as a protagonist. Ahmedabad's night culture, shown cinematically. The client sees their city through new eyes. They begin to feel pride.<br><br>
+        <strong style="color:var(--amber);">The Insight (5 min):</strong> Why this campaign now. The cultural moment. The audience. The unoccupied space.<br><br>
+        <strong style="color:var(--neon-pink);">The Campaign (20 min):</strong> Strategy, taglines, visual system, content world, routes, sounds, menu. Delivered with conviction.<br><br>
+        <strong style="color:var(--neon-blue);">The World (10 min):</strong> Social, digital, physical, outdoor, sonic identity.<br><br>
+        <strong style="color:var(--paan-green);">The Ask (7 min):</strong> Budget, timeline, deliverables. One slide. Clear numbers.
+      </p>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <span class="card-label">Physical Deliverables to Bring</span>
+      <p class="card-body" style="line-height:2.0;">A printed campaign lookbook: hardbound, linen cover, in campaign design language — not a branded PDF printout. A Keri Crown cold brew, made and sealed, in a campaign cup. A USB drive in a custom matte black metal card holder. A card with the campaign's 20 taglines printed on premium stock — one per card, in a ribbon-tied set. These objects say: "We are already living in this campaign. It already exists." The client approves something they can see and hold.</p>
+    </div>
+    <div class="card">
+      <span class="card-label">Pitch Language</span>
+      <p class="card-body" style="line-height:2.0;">Speak in the campaign's tone. Use Gujarati phrases naturally in conversation — not performatively. Reference specific Ahmedabad places, specific cultural moments. Show that the campaign team has been to Manek Chowk at midnight. Has been to the riverfront on a Sunday. Has driven SG Highway at 11 PM. <strong style="color:var(--amber);">Cultural fluency is the pitch's secret weapon.</strong> No other agency can fake this level of specific love for the city. And the client — who lives here — will feel it immediately.</p>
+    </div>
+    <div class="card">
+      <span class="card-label">The Close</span>
+      <p class="card-body" style="line-height:2.0;">The final slide: dark frame. The campaign's hero tagline in full-screen Cormorant Garamond italic. Held for 15 seconds. The ambient sound swells one final time. Then: black. Then the presenter says, in Gujarati: <em>"Amdavad Ni Raat — ame ready chhe. Tame?"</em> (Ahmedabad's Night — we are ready. Are you?) Silence. The room decides. The silence is the most powerful sales tool in the room. Do not fill it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FINAL SENSORY OUTRO ═══ -->
+<div style="background:linear-gradient(160deg,rgba(255,46,122,0.04) 0%,rgba(6,5,4,1) 25%,rgba(6,5,4,1) 75%,rgba(0,207,255,0.04) 100%);border-top:1px solid rgba(255,46,122,0.1);border-bottom:1px solid rgba(0,207,255,0.08);">
+  <div class="big-quote">
+    Close your eyes for a moment.<br><br>
+    You can hear it — distant garba, a scooter engine, <em>the clink of ice in a cold glass.</em><br><br>
+    You can feel it — that <span class="pink">humid summer breath</span> that comes before the rain.<br><br>
+    You can smell it — butter and cardamom and something sweet and cold.<br><br>
+    You can see it — <span class="blue">neon on wet road</span>, amber on old stone, a table by a window, the city breathing behind the glass.<br><br>
+    <em>This is Amdavad Ni Raat.</em><br>
+    <span style="font-size:1.2rem;color:rgba(242,234,213,0.5);">Ame yahan chhe. Majama.</span>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <span class="footer-logo">Amdavad Ni Raat</span>
+  <div class="footer-sub">અમદાવાદ ની રાત — The Living Summer Campaign — 2025</div>
+  <div style="display:flex;justify-content:center;gap:0.8rem;flex-wrap:wrap;margin-bottom:2rem;">
+    <span style="font-size:0.65rem;letter-spacing:0.2em;color:var(--amber);text-transform:uppercase;padding:0.2rem 0.7rem;border:1px solid rgba(232,160,48,0.2);border-radius:2px;">Ahmedabad, Gujarat</span>
+    <span style="font-size:0.65rem;letter-spacing:0.2em;color:var(--neon-pink);text-transform:uppercase;padding:0.2rem 0.7rem;border:1px solid rgba(255,46,122,0.2);border-radius:2px;">Summer — Monsoon 2025</span>
+    <span style="font-size:0.65rem;letter-spacing:0.2em;color:var(--neon-blue);text-transform:uppercase;padding:0.2rem 0.7rem;border:1px solid rgba(0,207,255,0.18);border-radius:2px;">A24 × Vogue India × Ahmedabad</span>
+    <span style="font-size:0.65rem;letter-spacing:0.2em;color:var(--paan-green);text-transform:uppercase;padding:0.2rem 0.7rem;border:1px solid rgba(44,221,136,0.2);border-radius:2px;">Amdavad Suve Nathi</span>
+  </div>
+  <p style="font-size:0.7rem;color:rgba(242,234,213,0.25);letter-spacing:0.15em;text-transform:uppercase;">A Cinematic Love Letter to Ahmedabad After Midnight</p>
+</footer>
+
+</body>
+</html>
